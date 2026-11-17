@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="820" viewBox="0 0 1200 820" fill="none">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1200" y2="820" gradientUnits="userSpaceOnUse"><stop stop-color="#E8E7F7"/><stop offset="1" stop-color="#D4D6F0"/></linearGradient><filter id="shadow" x="0" y="0" width="1200" height="820" filterUnits="userSpaceOnUse"><feDropShadow dx="0" dy="23" stdDeviation="25" flood-color="#303857" flood-opacity=".16"/></filter></defs>
+  <rect width="1200" height="820" fill="url(#bg)"/>
+  <circle cx="1015" cy="724" r="256" fill="#E9EAF8" opacity=".4"/>
+  <g filter="url(#shadow)">
+    <rect x="326" y="139" width="811" height="525" rx="14" fill="#FFFFFF"/>
+    <path d="M340 139H1123C1131 139 1137 145 1137 153V178H326V153C326 145 332 139 340 139Z" fill="#F5F7FB"/>
+    <circle cx="348" cy="158" r="4" fill="#D4DAE6"/><circle cx="363" cy="158" r="4" fill="#D4DAE6"/><circle cx="378" cy="158" r="4" fill="#D4DAE6"/>
+    <text x="733" y="162" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#8690A5">Daybook / Notes</text>
+    <rect x="326" y="178" width="202" height="486" fill="#F9FAFD"/><path d="M528 178V664" stroke="#E8ECF3"/>
+    <text x="357" y="220" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#172438">Daybook</text>
+    <rect x="345" y="245" width="164" height="35" rx="6" fill="#EBEFFB"/><text x="369" y="267" font-family="Arial, sans-serif" font-size="11" fill="#315BDA">✦  Notes</text>
+    <g font-family="Arial, sans-serif" font-size="11" fill="#8590A3"><text x="369" y="309">My day</text><text x="369" y="349">Upcoming</text><text x="369" y="389">Completed</text><text x="356" y="454" font-size="9" letter-spacing="1">COLLECTIONS</text><text x="369" y="486">Product ideas</text><text x="369" y="522">Reading list</text><text x="369" y="558">Personal</text></g>
+    <text x="567" y="218" font-family="Arial, sans-serif" font-size="10" fill="#9AA3B2">Notes / Product ideas</text>
+    <text x="567" y="268" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#172438">Make space for good ideas.</text>
+    <text x="567" y="299" font-family="Arial, sans-serif" font-size="12" fill="#8893A6">A place to collect the thoughts worth keeping.</text>
+    <path d="M567 325H1092" stroke="#E9EDF4"/>
+    <text x="567" y="359" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#3B4961">The next small thing</text>
+    <g font-family="Arial, sans-serif" font-size="12" fill="#8791A5"><text x="567" y="389">Start with a clear problem. Keep the first version simple.</text><text x="567" y="411">Leave a little room for what you learn along the way.</text></g>
+    <rect x="567" y="443" width="525" height="95" rx="8" fill="#F2F4FD"/>
+    <path d="M589 462V518" stroke="#B3C2F5" stroke-width="3"/>
+    <text x="606" y="476" font-family="Arial, sans-serif" font-size="12" fill="#586CA9">What is the smallest useful version?</text><text x="606" y="500" font-family="Arial, sans-serif" font-size="11" fill="#8A96B5">Write it down. Then make it real.</text>
+    <text x="567" y="578" font-family="Arial, sans-serif" font-size="11" fill="#9BA4B4">+ Add a thought</text><text x="567" y="633" font-family="Arial, sans-serif" font-size="9" fill="#A7AFBD">All changes saved</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="85" y="106" width="294" height="613" rx="42" fill="#1D2639"/>
+    <rect x="94" y="115" width="276" height="595" rx="34" fill="#FCFCFF"/>
+    <rect x="180" y="125" width="104" height="23" rx="12" fill="#1D2639"/>
+    <text x="113" y="140" font-family="Arial, sans-serif" font-size="10" font-weight="700" fill="#172438">9:41</text>
+    <rect x="329" y="131" width="18" height="8" rx="2" stroke="#59677B"/><rect x="331" y="133" width="13" height="4" rx="1" fill="#59677B"/>
+    <text x="119" y="191" font-family="Arial, sans-serif" font-size="11" fill="#8491A9">Daybook</text><circle cx="337" cy="185" r="12" fill="#E9EEFC"/><text x="337" y="189" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#315BDA">Y</text>
+    <text x="118" y="235" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#172438">A little focus.</text>
+    <text x="119" y="261" font-family="Arial, sans-serif" font-size="12" fill="#8A96A9">Make today feel a little lighter.</text>
+    <rect x="117" y="288" width="230" height="72" rx="12" fill="#EAEFFC"/>
+    <text x="133" y="311" font-family="Arial, sans-serif" font-size="9" letter-spacing="1.1" fill="#8292B6">TODAY’S INTENTION</text><text x="133" y="338" font-family="Arial, sans-serif" font-size="15" fill="#3D568A">One thing at a time.</text>
+    <text x="119" y="395" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#172438">My day</text><text x="329" y="395" font-family="Arial, sans-serif" font-size="19" fill="#315BDA">+</text>
+    <circle cx="129" cy="430" r="9" fill="#315BDA"/><path d="M125 430L128 433L134 426" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><text x="151" y="434" font-family="Arial, sans-serif" font-size="12" fill="#A0A8B7">Review the project brief</text><path d="M151 430H303" stroke="#A0A8B7"/>
+    <path d="M119 452H345M119 510H345M119 568H345" stroke="#EEF0F6"/>
+    <circle cx="129" cy="484" r="9" stroke="#CCD6E8" stroke-width="1.5"/><text x="151" y="488" font-family="Arial, sans-serif" font-size="12" fill="#58677F">Sketch the first idea</text>
+    <circle cx="129" cy="542" r="9" stroke="#CCD6E8" stroke-width="1.5"/><text x="151" y="546" font-family="Arial, sans-serif" font-size="12" fill="#58677F">Make time for a walk</text>
+    <circle cx="129" cy="600" r="9" stroke="#CCD6E8" stroke-width="1.5"/><text x="151" y="604" font-family="Arial, sans-serif" font-size="12" fill="#58677F">Write down one good thing</text>
+    <path d="M94 645H370" stroke="#E9EDF5"/>
+    <text x="134" y="674" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#315BDA">My day</text><text x="232" y="674" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#A0A8B7">Notes</text><text x="327" y="674" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#A0A8B7">You</text>
+    <rect x="188" y="695" width="88" height="4" rx="2" fill="#26344B"/>
+  </g>
+  <text x="1123" y="782" text-anchor="end" font-family="Arial, sans-serif" font-size="12" letter-spacing=".4" fill="#737A9A">Concept preview</text>
+</svg>

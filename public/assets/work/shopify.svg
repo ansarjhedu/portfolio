@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="820" viewBox="0 0 1200 820" fill="none">
+  <defs><linearGradient id="canvas" x1="0" y1="0" x2="1200" y2="820" gradientUnits="userSpaceOnUse"><stop stop-color="#E8ECE4"/><stop offset="1" stop-color="#D5DED3"/></linearGradient><linearGradient id="bag" x1="430" y1="320" x2="640" y2="660" gradientUnits="userSpaceOnUse"><stop stop-color="#E5D6BA"/><stop offset="1" stop-color="#CABB9D"/></linearGradient><filter id="shadow" x="0" y="0" width="1200" height="820" filterUnits="userSpaceOnUse"><feDropShadow dx="0" dy="20" stdDeviation="24" flood-color="#334D3B" flood-opacity=".16"/></filter></defs>
+  <rect width="1200" height="820" fill="url(#canvas)"/>
+  <g filter="url(#shadow)">
+    <rect x="76" y="84" width="1048" height="652" rx="14" fill="#FAF9F4"/>
+    <path d="M90 84H1110C1118 84 1124 90 1124 98V116H76V98C76 90 82 84 90 84Z" fill="#264335"/>
+    <text x="600" y="104" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" letter-spacing="1.3" fill="#E2EADF">THOUGHTFULLY MADE. READY FOR EVERY DAY.</text>
+    <text x="111" y="164" font-family="Georgia, serif" font-size="25" fill="#253E31">Field Supply</text>
+    <g font-family="Arial, sans-serif" font-size="12" fill="#536157"><text x="477" y="161">Shop all</text><text x="560" y="161">Our story</text><text x="650" y="161">Journal</text><text x="985" y="161">Search</text><text x="1053" y="161">Bag (0)</text></g>
+    <path d="M110 194H1090" stroke="#E2E5DA"/>
+    <text x="111" y="228" font-family="Arial, sans-serif" font-size="10" fill="#8C9387">Shop / Everyday goods / The everyday tote</text>
+    <rect x="111" y="252" width="523" height="424" rx="3" fill="#E9EAE0"/>
+    <circle cx="350" cy="423" r="166" fill="#EFF0E8"/>
+    <ellipse cx="372" cy="613" rx="141" ry="17" fill="#A4AB93" opacity=".19"/>
+    <path d="M277 383C279 342 305 291 373 291C441 291 467 342 469 383" stroke="#BBA98A" stroke-width="18"/>
+    <path d="M298 383C300 344 322 310 373 310C424 310 446 344 448 383" stroke="#D8C9AA" stroke-width="13"/>
+    <path d="M247 372H499L516 605Q446 627 373 627Q300 627 230 605Z" fill="url(#bag)"/>
+    <path d="M247 372L269 600Q320 612 373 612Q426 612 477 600L499 372" stroke="#B8A88A" stroke-width="2"/>
+    <path d="M260 390H486M256 397H489M269 588Q374 612 477 588" stroke="#EAE0CD" stroke-width="2"/>
+    <path d="M282 376L291 610M463 376L454 610" stroke="#A79475" stroke-opacity=".5"/>
+    <rect x="330" y="477" width="86" height="51" rx="2" fill="#EDE7D9"/>
+    <text x="373" y="499" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#53604B">Field</text><text x="373" y="514" text-anchor="middle" font-family="Arial, sans-serif" font-size="8" letter-spacing="1.8" fill="#53604B">SUPPLY</text>
+    <rect x="111" y="688" width="55" height="29" rx="2" fill="#DFE2D5"/><path d="M128 711L131 695H148L151 711Z" fill="#BEAF91"/>
+    <rect x="176" y="688" width="55" height="29" rx="2" fill="#E8E3D7"/><rect x="195" y="693" width="16" height="19" rx="2" fill="#D4C6AB"/>
+    <rect x="241" y="688" width="55" height="29" rx="2" fill="#E2E5DB"/><path d="M257 711L261 696H278L281 711Z" fill="#AAA78E"/>
+    <text x="687" y="280" font-family="Arial, sans-serif" font-size="10" letter-spacing="1.8" fill="#7B8974">MADE FOR THE EVERYDAY</text>
+    <text x="686" y="329" font-family="Georgia, serif" font-size="34" fill="#263C2F">The everyday tote</text>
+    <text x="688" y="362" font-family="Arial, sans-serif" font-size="15" fill="#596553">$48.00</text>
+    <g font-family="Arial, sans-serif" font-size="13" fill="#78816F"><text x="688" y="403">A little more room for what matters.</text><text x="688" y="424">A sturdy canvas carryall, designed to go</text><text x="688" y="445">everywhere your day takes you.</text></g>
+    <text x="688" y="484" font-family="Arial, sans-serif" font-size="11" fill="#58664E">Color — Natural</text>
+    <circle cx="700" cy="512" r="14" stroke="#5C6F50"/><circle cx="700" cy="512" r="10" fill="#D0C0A0"/><circle cx="739" cy="512" r="11" fill="#7A8970"/><circle cx="778" cy="512" r="11" fill="#404F44"/>
+    <rect x="687" y="550" width="372" height="45" rx="3" fill="#2D4937"/>
+    <text x="873" y="578" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#FAF9F4">Add to bag</text>
+    <path d="M687 618H1059M687 659H1059M687 700H1059" stroke="#DFE3D7"/>
+    <g font-family="Arial, sans-serif" font-size="11" fill="#66725B"><text x="688" y="644">Details &amp; materials</text><text x="1047" y="644">+</text><text x="688" y="685">Care &amp; delivery</text><text x="1047" y="685">+</text></g>
+  </g>
+  <text x="1123" y="782" text-anchor="end" font-family="Arial, sans-serif" font-size="12" letter-spacing=".4" fill="#647360">Concept preview</text>
+</svg>
