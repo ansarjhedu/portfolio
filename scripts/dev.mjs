@@ -45,6 +45,10 @@ const server = http.createServer(async (request, response) => {
   try {
     const pathname = decodeURIComponent(new URL(request.url, 'http://localhost').pathname);
     if (pathname === '/api/portal' || pathname.startsWith('/api/portal/')) {
+      if (process.env.PORTAL_ENABLED !== 'true') {
+        response.writeHead(404, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' }).end(JSON.stringify({ ok: false, message: 'Endpoint not found.' }));
+        return;
+      }
       await portalHandler(request, response);
       return;
     }

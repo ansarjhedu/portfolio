@@ -1,6 +1,10 @@
 services:
   web:
-    build: .
+    build:
+      context: .
+      args:
+        SITE_URL: ${SITE_URL:-}
+        PORTAL_ENABLED: ${PORTAL_ENABLED:-false}
     restart: unless-stopped
     env_file: .env.production
     environment:
@@ -11,7 +15,11 @@ services:
       - "127.0.0.1:8080:3000"
     stop_grace_period: 20s
   worker:
-    build: .
+    build:
+      context: .
+      args:
+        SITE_URL: ${SITE_URL:-}
+        PORTAL_ENABLED: ${PORTAL_ENABLED:-false}
     restart: unless-stopped
     command: ["node", "scripts/worker.mjs"]
     env_file: .env.production

@@ -157,7 +157,7 @@ Alerts are off by default locally. Configure `NOTIFICATIONS_ENABLED=true`, SMTP,
 
 `/privacy/` describes data handling, retention, browser storage, cookies, and requests for access, correction, or removal. Draft upload cleanup runs in bounded batches for completed, unsent files at least 24 hours old. It does not delete shared files or sent conversations by age.
 
-Production files are prepared, with publication deferred: `Dockerfile`, `compose.yaml`, `.env.production.example`, `npm start`, and `npm run worker`. See [DEPLOYMENT.md](DEPLOYMENT.md) for exact setup and limits. Publishing only `dist/` does not supply the API, SMTP, sessions, database, or worker. The existing static Sites manifest has not been republished or migrated.
+Production files are prepared, with publication deferred: `Dockerfile`, `compose.yaml`, `.env.production.example`, `npm start`, and `npm run worker`. See [DEPLOYMENT.md](DEPLOYMENT.md) for exact setup and limits. The client portal is detached from portfolio builds by default: its pages, assets, and public Vercel API adapter are omitted, while the source and Node server implementation remain. Set `PORTAL_ENABLED=true` only when intentionally deploying the full Node portal. The existing static Sites manifest has not been republished or migrated.
 
 ### Conversation search
 

@@ -1,4 +1,5 @@
 import { projects, site } from './data/site.mjs';
+import { clientPortalEnabled } from './data/features.mjs';
 
 export function h(value = '') {
   return String(value).replace(/[&<>"']/g, character => ({
@@ -181,8 +182,8 @@ ${schema ? `<script type="application/ld+json">${JSON.stringify(schema).replace(
 <script type="module" src="/assets/client.js"></script></head>
 <body${page.portal ? ' class="portal-page"' : ''}><a class="skip-link" href="#main">Skip to content</a><div class="scroll-progress" data-scroll-progress aria-hidden="true"></div>
 <header class="site-header" data-header><div class="container header-inner"><a class="brand" href="/" aria-label="${h(site.name)} home"><span class="brand-mark" aria-hidden="true">${icon('code-xml')}</span><span>${h(site.name)}</span></a>
-<nav class="desktop-nav" aria-label="Main navigation">${navLinks}</nav><div class="header-actions"><button class="icon-button theme-toggle" type="button" data-theme-toggle aria-label="Switch color theme">${icon('sun')}<span class="sr-only" data-theme-label>Switch color theme</span></button><a class="header-contact" href="/portal/">Let’s talk${icon()}</a><button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="mobile-navigation"><span>Menu</span>${icon('menu')}</button></div></div>
-<div class="mobile-navigation" id="mobile-navigation" data-mobile-navigation data-open="false" inert><div><nav class="container" aria-label="Mobile navigation">${navLinks}<a href="/portal/">Client space${icon('message-square')}</a><a href="${h(site.resumeUrl || '/resume/')}">Résumé${icon('file-text')}</a></nav></div></div></header>
+<nav class="desktop-nav" aria-label="Main navigation">${navLinks}</nav><div class="header-actions"><button class="icon-button theme-toggle" type="button" data-theme-toggle aria-label="Switch color theme">${icon('sun')}<span class="sr-only" data-theme-label>Switch color theme</span></button><a class="header-contact" href="${clientPortalEnabled ? '/portal/' : '/contact/'}">Let’s talk${icon()}</a><button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="mobile-navigation"><span>Menu</span>${icon('menu')}</button></div></div>
+<div class="mobile-navigation" id="mobile-navigation" data-mobile-navigation data-open="false" inert><div><nav class="container" aria-label="Mobile navigation">${navLinks}${clientPortalEnabled ? `<a href="/portal/">Client space${icon('message-square')}</a>` : ''}<a href="${h(site.resumeUrl || '/resume/')}">Résumé${icon('file-text')}</a></nav></div></div></header>
 <main id="main">${page.content}</main>
 <footer class="site-footer"><div class="container"><div class="footer-main"><a class="brand" href="/">${h(site.name)}</a><div class="footer-socials">${socials || `<a href="/contact/">Get in touch${icon()}</a>`}</div></div><div class="footer-bottom"><span>© ${new Date().getFullYear()} ${h(site.name)}</span><nav aria-label="Footer navigation"><a href="/privacy/">Privacy</a><a href="/work/">Work</a><a href="/about/">About</a><a href="${h(site.resumeUrl || '/resume/')}">Résumé</a></nav></div></div></footer></body></html>`;
 }

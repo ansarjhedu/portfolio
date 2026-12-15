@@ -7,6 +7,7 @@ import { shopifyCategory, shopifyThemesBadge } from './data/shopify-projects.mjs
 import { wordpressCategory } from './data/wordpress-projects.mjs';
 import { leadstrideRoles, leadstrideWorkflows, leadstrideAuditNote } from './data/leadstride-workspace.mjs';
 import { platformProducts } from './data/platform-products.mjs';
+import { clientPortalEnabled } from './data/features.mjs';
 import { portalPage } from './portal-page.mjs';
 
 function tagList(items) {
@@ -52,7 +53,7 @@ function contactCallout() {
   return `<section class="container section">
     <div class="page-callout">
       <div><h2>Have a role or project in mind?</h2><p>Start with the team, the product, or the problem you want to solve.</p></div>
-      ${buttonLink('/portal/', 'Start a conversation', { primary: true, iconName: 'message-square' })}
+      ${buttonLink('/contact/#contact-inquiry', 'Start a conversation', { primary: true, iconName: 'message-square' })}
     </div>
   </section>`;
 }
@@ -121,7 +122,7 @@ function homePage() {
     <div class="section-heading"><div><h2 id="home-personal-title">Personal selected projects</h2><p>Content sites and publishing tools, with technical SEO and advertising placement where implemented.</p></div></div>
     <div class="three-grid project-grid">${projects.filter(project => project.category === 'Content, SEO & Monetization').map(project => projectCard(project)).join('')}</div>
   </section>
-  ${clientPortalIntroduction()}
+  ${clientPortalEnabled ? clientPortalIntroduction() : ''}
   <section class="container section split-section" id="contact" data-home-section aria-labelledby="home-contact-title">
     <div><h2 id="home-contact-title">Let’s build something useful.</h2><p class="text-muted">Open to remote roles and international projects.</p>${socialLinks()}</div>
     <div class="stack">
@@ -188,7 +189,7 @@ function guidedProjectTour(project) {
   if (!steps.length) return '';
   const prefix = 'tour-' + project.slug;
   return `<section class="container section project-tour" data-project-tour aria-labelledby="${prefix}-title">
-    <div class="section-heading"><div><h2 id="${prefix}-title">Take a closer look</h2><p>Explore the workflow, one screen at a time.</p></div><a class="text-link" href="/portal/?project=${encodeURIComponent(project.slug)}">Discuss a similar project</a></div>
+    <div class="section-heading"><div><h2 id="${prefix}-title">Take a closer look</h2><p>Explore the workflow, one screen at a time.</p></div><a class="text-link" href="/contact/?intent=project">Discuss a similar project</a></div>
     <div class="project-tour-tabs" role="tablist" aria-label="${h(project.name)} walkthrough">${steps.map((step, index) => `<button type="button" role="tab" id="${prefix}-tab-${index}" aria-controls="${prefix}-panel-${index}" aria-selected="${index === 0}" tabindex="${index === 0 ? 0 : -1}" data-tour-step="${index}">${h(step.title)}</button>`).join('')}</div>
     <div class="project-tour-stage">${steps.map((step, index) => `<article id="${prefix}-panel-${index}" role="tabpanel" aria-labelledby="${prefix}-tab-${index}" tabindex="0" data-tour-panel="${index}" ${index ? 'hidden' : ''}><div class="project-tour-copy"><h3>${h(step.title)}</h3><p>${h(step.body)}</p></div><figure><img src="${h(step.image.src)}" alt="${h(step.image.alt)}" width="${step.image.width}" height="${step.image.height}" loading="lazy"><figcaption>${h(step.image.caption)}</figcaption></figure></article>`).join('')}</div>
     <div class="project-tour-controls"><button type="button" class="button" data-tour-previous disabled>Previous screen</button><p data-tour-position role="status" aria-live="polite">Screen 1 of ${steps.length}</p><button type="button" class="button" data-tour-next>Next screen</button></div>
@@ -200,7 +201,7 @@ function projectPage(project, index) {
   const nextProject = projects[(index + 1) % projects.length];
   const service = services.find((entry) => entry.slug === project.serviceSlug);
   const externalLinks = [
-    buttonLink('/portal/?project=' + encodeURIComponent(project.slug), 'Discuss a similar project', { iconName: '' }),
+    buttonLink('/contact/?intent=project', 'Discuss a similar project', { iconName: '' }),
     project.liveUrl ? buttonLink(project.liveUrl, 'Open live project', { primary: project.slug !== 'leadstride' }) : '',
     project.apkUrl ? buttonLink(project.apkUrl, 'Download APK', { primary: !project.liveUrl, iconName: 'download', download: project.apkUrl.startsWith('/') && !project.apkUrl.startsWith('//') }) : '',
     project.repoUrl ? buttonLink(project.repoUrl, 'View repository', { iconName: 'github' }) : '',
@@ -241,7 +242,7 @@ function projectPage(project, index) {
       <section class="case-block" id="outcomes"><h2>Implemented capabilities</h2><ul class="checklist">${project.outcomes.map((outcome) => `<li>${icon('check')}<span>${h(outcome)}</span></li>`).join('')}</ul></section>
       ${evidence ? `<section class="case-block" id="source"><h2>Source code</h2><ul class="source-links">${evidence}</ul></section>` : ''}
       ${project.gallery?.length ? `<section class="case-block" id="screenshots"><h2>Screenshots</h2><div class="case-gallery">${project.gallery.map(caseScreenshot).join('')}</div></section>` : ''}
-      ${service ? `<div class="page-callout"><div><h2>Planning something similar?</h2><p>${h(service.summary)}</p></div>${buttonLink('/portal/?project=' + encodeURIComponent(project.slug), 'Discuss a similar project', { iconName: '' })}</div>` : ''}
+      ${service ? `<div class="page-callout"><div><h2>Planning something similar?</h2><p>${h(service.summary)}</p></div>${buttonLink('/contact/?intent=project', 'Discuss a similar project', { iconName: '' })}</div>` : ''}
     </div>
   </div>` : ''}
   ${isEchoStream ? `<section class="container section case-block" id="echo-questions"><h2>Questions from store owners</h2><div class="compact-stack">${echoQuestions.map(({ question, answer }) => `<details class="disclosure"><summary>${h(question)}${icon('plus')}</summary><div class="disclosure-body"><p>${h(answer)}</p></div></details>`).join('')}</div></section>` : ''}
@@ -391,7 +392,7 @@ function servicePage(service) {
 
 function contactPage() {
   return `${pageHero('Let’s talk about what comes next.', 'Share a role, a product idea, or something you want to improve. A little context helps start a useful conversation.')}
-  ${clientPortalIntroduction({ contact: true })}
+  ${clientPortalEnabled ? clientPortalIntroduction({ contact: true }) : ''}
   <section class="container section contact-layout" id="contact-inquiry">
     <div class="stack"><div><h2>A role or a project?</h2><p class="text-muted">Include the details that help explain the opportunity.</p></div><details class="disclosure" open><summary>A remote role${icon('plus')}</summary><div class="disclosure-body">Share the role link, team, hiring location or time-zone overlap, and the interview timeline.</div></details><details class="disclosure"><summary>A project or contract${icon('plus')}</summary><div class="disclosure-body">Share the goal, a current website or product link, the work you need, and any timing or budget constraints.</div></details>${socialLinks()}</div>
     <div class="contact-panel" data-contact-panel data-state="idle">
@@ -433,13 +434,25 @@ function resumePage() {
 }
 
 function privacyPage() {
-  return `${pageHero('Privacy, in plain language.', 'How this portfolio handles inquiries, private conversations, and the files you choose to share.')}
-  <section class="container section split-section"><h2>Who looks after your information</h2><div class="prose"><p>This is Muhammad Ansar’s developer portfolio and client workspace. For questions, corrections, or a deletion request, email <a href="mailto:${h(site.email)}">${h(site.email)}</a>. Please use the email address associated with your inquiry or portal account so I can check the request.</p><p>Last updated: November 27, 2026.</p></div></section>
-  <section class="container section split-section"><h2>What you share</h2><div class="prose"><p>The contact form stores your name, email address, message, and any company or timing details you include. The client portal stores your verified email, optional name, private messages, shared website links, and uploaded documents or images.</p><p>If you choose a portal password, the database stores a bcrypt password hash rather than your readable password. Verification codes and session tokens are stored in hashed form, with expiration limits.</p><p>Please share only information needed to discuss the opportunity. Avoid sending account passwords, payment-card details, or sensitive personal records through a project brief.</p></div></section>
-  <section class="container section split-section"><h2>Why it is used</h2><div class="prose"><p>Your details help me respond to your inquiry, discuss a role or project, and keep the conversation and its files in one place. Email verification helps prevent spam and confirms access to your email address.</p><p>When notifications are enabled, an email tells the recipient that an inquiry or new message is waiting and links to the workspace. Notification emails do not include private message text or attachment names. Verification emails contain the short-lived code needed to sign in.</p></div></section>
-  <section class="container section split-section"><h2>Storage and access</h2><div class="prose"><p>Inquiries, portal accounts, messages, private files, project briefs, published scope revisions, milestone reviews, meeting requests, and their activity records are stored in MongoDB. Emails are delivered through the configured Gmail/SMTP service. The deployment’s hosting provider also processes requests needed to serve the website. Those providers handle information according to their own service terms and privacy policies.</p><p>Portal access is checked on the server. Each client can access their own conversation; Muhammad Ansar can access client conversations and contact inquiries to respond. Files are downloaded through an authorized portal session rather than a public file link.</p><p>Typography loads from Google Fonts, so font requests also go to Google’s font service. This portfolio does not currently include advertising trackers or visitor analytics scripts. Information submitted here is used to handle the inquiry and conversation, not sold for advertising.</p></div></section>
-  <section class="container section split-section"><h2>How long information stays</h2><div class="prose"><p>Inquiries, accounts, sent conversations, shared files, project details, meeting records, and their dated activity history remain available until they are explicitly deleted or a removal request is completed. There is no automatic age-based deletion of sent conversations in this version.</p><p>Uploaded files that were never attached to a sent message become eligible for cleanup after 24 hours. They are removed when scheduled maintenance or the owner’s cleanup action runs. Removing a pending upload from your draft deletes that file immediately when the request succeeds.</p><p>You can delete files you uploaded through Shared space. Ansar can also remove files from a conversation and delete contact inquiries. Deleted files are removed from active storage and their message attachments; copies already downloaded or delivered by email cannot be recalled. Backup copies, where maintained by the hosting or storage provider, may remain until that provider’s backup cycle expires.</p></div></section>
-  <section class="container section split-section"><h2>Browser storage and security</h2><div class="prose"><p>The website remembers your selected color theme and the owner’s sidebar preference using local browser storage. The portal keeps unsent message and brief drafts, plus upload references, in tab-scoped session storage so a refresh can recover them. Brief drafts stay in your browser until you choose Save brief; Ansar sees only the shared version. Signing out clears the drafts when the browser permits it, and reports if brief cleanup cannot be confirmed. If browser storage is unavailable, drafts stay only on the current page. You can also clear the site’s browser data. Authentication uses secure HttpOnly session cookies.</p><p>Completed notification-job metadata expires after 30 days; it contains delivery details rather than your message text. Short-lived verification and rate-limit records help protect sign-in and submission endpoints. Rate limiting may use a client-address-derived key, while contact inquiries themselves do not store your IP address. Hosting and email providers may maintain their own operational records.</p><p>Access checks, input validation, and session controls reduce risk, but no online service can promise absolute security. If you believe a file or account has been shared incorrectly, contact me so I can investigate.</p></div></section>
+  const portalDisclosure = clientPortalEnabled
+    ? '<p>The client workspace stores a verified email address, optional name, messages, shared links, uploaded files, and project history. Passwords are stored as bcrypt hashes; verification codes and session tokens are stored in hashed form with expiration limits.</p>'
+    : '<p>The private client workspace is detached from this portfolio deployment and cannot be opened or used here. Information shared with the workspace before it was detached may remain in its separate application database until a deletion request is completed. Contact me to request access, correction, or removal.</p>';
+  const portalStorage = clientPortalEnabled
+    ? '<p>Portal accounts, messages, private files, project briefs, scope revisions, milestone reviews, meeting requests, and activity records are stored in MongoDB. Clients can access only their own conversation; Muhammad Ansar can access client conversations to respond. Files require an authorized portal session.</p>'
+    : '<p>Contact inquiries are stored in MongoDB. Previously shared portal data remains in the separate application database and is not linked from this portfolio.</p>';
+  const portalRetention = clientPortalEnabled
+    ? '<p>Accounts, sent conversations, shared files, project details, meeting records, and their history remain until explicitly deleted or a removal request is completed. Unattached uploads become eligible for cleanup after 24 hours. You can remove your own uploaded files through Shared space.</p>'
+    : '<p>Contact inquiries remain available until they are explicitly deleted or a removal request is completed. Previously shared portal data remains subject to its existing retention and deletion process; contact me to request removal.</p>';
+  const portalBrowserDetails = clientPortalEnabled
+    ? '<p>The portal keeps unsent message and brief drafts, plus upload references, in tab-scoped session storage. Brief drafts stay in your browser until you choose Save brief; signing out clears drafts when the browser permits it. Portal authentication uses secure HttpOnly session cookies.</p>'
+    : '';
+  return `${pageHero('Privacy, in plain language.', 'How this portfolio handles contact inquiries and the information you choose to share.')}
+  <section class="container section split-section"><h2>Who looks after your information</h2><div class="prose"><p>This is Muhammad Ansar’s developer portfolio and contact form. For questions, corrections, access, or a deletion request, email <a href="mailto:${h(site.email)}">${h(site.email)}</a>. Please use the email address associated with your inquiry or previous workspace account so I can check the request.</p><p>Last updated: December 15, 2026.</p></div></section>
+  <section class="container section split-section"><h2>What you share</h2><div class="prose"><p>The contact form stores your name, email address, message, and any company or timing details you include.</p>${portalDisclosure}<p>Please share only information needed to discuss the opportunity. Avoid sending account passwords, payment-card details, or sensitive personal records.</p></div></section>
+  <section class="container section split-section"><h2>Why it is used</h2><div class="prose"><p>Your details help me respond to your inquiry and discuss a role or project.</p>${clientPortalEnabled ? '<p>Email verification helps prevent spam and confirms access to your email address. When notifications are enabled, emails alert the recipient that an inquiry or message is waiting without including private message text or attachment names.</p>' : ''}</div></section>
+  <section class="container section split-section"><h2>Storage and access</h2><div class="prose"><p>${portalStorage} Emails are delivered through the configured Gmail/SMTP service. The hosting provider also processes requests needed to serve the website. Those providers handle information under their own service terms and privacy policies.</p><p>Typography loads from Google Fonts. This portfolio does not currently include advertising trackers or visitor analytics scripts. Information submitted here is used to handle the inquiry, not sold for advertising.</p></div></section>
+  <section class="container section split-section"><h2>How long information stays</h2><div class="prose"><p>${portalRetention} Deleted files or information may remain in provider backups until those backup cycles expire.</p></div></section>
+  <section class="container section split-section"><h2>Browser storage and security</h2><div class="prose"><p>The website remembers your selected color theme and the owner’s sidebar preference using local browser storage. You can clear the site’s browser data at any time.</p>${portalBrowserDetails}<p>Short-lived rate-limit records help protect sign-in and submission endpoints. Rate limiting may use a client-address-derived key, while contact inquiries themselves do not store your IP address. Hosting and email providers may maintain their own operational records. Access checks and input validation reduce risk, but no online service can promise absolute security.</p></div></section>
   <section class="container section split-section"><h2>Requests and updates</h2><div class="prose"><p>You can request a copy, correction, or removal of the information you provided by contacting <a href="mailto:${h(site.email)}">${h(site.email)}</a>. Account, project-history, and full-conversation removal requests are currently handled manually after verifying the requester.</p><p>This page will be updated if the service’s data handling changes. The date above identifies the current version.</p></div></section>`;
 }
 
@@ -463,9 +476,11 @@ export function getPages() {
     { path: '/services/', title: 'Development services', description: 'Explore MERN and SaaS development, Shopify storefronts, WordPress websites, and mobile and desktop application development.', content: servicesPage() },
     ...services.map((service) => ({ path: `/services/${service.slug}/`, title: service.title, description: service.summary, content: servicePage(service) })),
     { path: '/contact/', title: 'Contact', description: 'Contact Muhammad Ansar about a remote developer role, freelance project, or development contract. Send an inquiry or get in touch through Gmail.', content: contactPage() },
-    { path: '/privacy/', title: 'Privacy and data retention', description: 'Read how Muhammad Ansar’s portfolio and private client workspace handle inquiries, account details, conversations, and shared files.', content: privacyPage() },
-    { path: '/portal/', title: 'Private client conversation', description: 'Discuss your project privately with Muhammad Ansar. Verify your email to help prevent spam and keep your conversation, files, and links together.', portal: true, noindex: true, content: portalPage() },
-    { path: '/portal/inbox/', title: 'Client inbox', description: 'Private owner inbox for client conversations.', portal: true, noindex: true, content: portalPage({ owner: true }) },
+    { path: '/privacy/', title: 'Privacy and data retention', description: 'Read how Muhammad Ansar’s portfolio handles contact inquiries and information shared through previous conversations.', content: privacyPage() },
+    ...(clientPortalEnabled ? [
+      { path: '/portal/', title: 'Private client conversation', description: 'Discuss your project privately with Muhammad Ansar. Verify your email to help prevent spam and keep your conversation, files, and links together.', portal: true, noindex: true, content: portalPage() },
+      { path: '/portal/inbox/', title: 'Client inbox', description: 'Private owner inbox for client conversations.', portal: true, noindex: true, content: portalPage({ owner: true }) },
+    ] : []),
     { path: '/resume/', title: 'CV and résumés', description: 'Download Muhammad Ansar’s full CV or a role-specific résumé for CMS, Shopify, full-stack, or application development, and review his experience and education.', content: resumePage() },
     { path: '/404.html', title: 'Page not found', description: 'Find your way back to the portfolio, explore selected work, or start a conversation.', content: notFoundPage() },
     ...Object.entries(oldProjectPaths).map(([path, redirectTo]) => ({

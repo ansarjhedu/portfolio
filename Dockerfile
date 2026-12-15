@@ -7,7 +7,8 @@ COPY server/project-reference.mjs ./server/project-reference.mjs
 COPY src ./src
 COPY public ./public
 ARG SITE_URL
-ENV SITE_URL=${SITE_URL}
+ARG PORTAL_ENABLED=false
+ENV SITE_URL=${SITE_URL} PORTAL_ENABLED=${PORTAL_ENABLED}
 RUN npm run build
 
 FROM node:24-bookworm-slim AS runtime

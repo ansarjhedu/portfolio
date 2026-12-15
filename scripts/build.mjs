@@ -6,9 +6,10 @@ import { getPages } from '../src/pages.mjs';
 import { layout } from '../src/components.mjs';
 import { site, projects } from '../src/data/site.mjs';
 import { projectReferenceSlugs } from '../server/project-reference.mjs';
+import { clientPortalEnabled } from '../src/data/features.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-for (const script of ['src/client.js', 'src/portal-client.js', 'src/portal-message-search.js', 'src/portal-context.mjs', 'src/project-workspace-client.js', 'src/project-workspace-state.mjs', 'src/project-brief-draft.mjs', 'src/meeting-request-client.js', 'src/meeting-time.mjs']) {
+for (const script of ['src/client.js', ...(clientPortalEnabled ? ['src/portal-client.js', 'src/portal-message-search.js', 'src/portal-context.mjs', 'src/project-workspace-client.js', 'src/project-workspace-state.mjs', 'src/project-brief-draft.mjs', 'src/meeting-request-client.js', 'src/meeting-time.mjs'] : [])]) {
   if (spawnSync(process.execPath, ['--check', join(root, script)], { stdio: 'inherit' }).status !== 0) throw new Error('Browser script syntax check failed.');
 }
 const output = join(root, 'dist');
@@ -32,14 +33,16 @@ for (const page of pages) {
 }
 await cp(join(root, 'src/styles.css'), join(output, 'assets/styles.css'));
 await cp(join(root, 'src/client.js'), join(output, 'assets/client.js'));
-await cp(join(root, 'src/portal.css'), join(output, 'assets/portal.css'));
-await cp(join(root, 'src/portal-themes.css'), join(output, 'assets/portal-themes.css'));
-await cp(join(root, 'src/portal-client.js'), join(output, 'assets/portal-client.js'));
-await cp(join(root, 'src/portal-state.mjs'), join(output, 'assets/portal-state.mjs'));
-for (const file of ['portal-context.mjs', 'portal-message-search.js', 'project-workspace-client.js', 'project-workspace-state.mjs', 'project-brief-draft.mjs', 'meeting-request-client.js', 'meeting-time.mjs']) await cp(join(root, 'src', file), join(output, 'assets', file));
-await writeFile(join(output, 'assets/project-index.json'), JSON.stringify(projects.map(({ slug, name }) => ({ slug, name }))));
+if (clientPortalEnabled) {
+  await cp(join(root, 'src/portal.css'), join(output, 'assets/portal.css'));
+  await cp(join(root, 'src/portal-themes.css'), join(output, 'assets/portal-themes.css'));
+  await cp(join(root, 'src/portal-client.js'), join(output, 'assets/portal-client.js'));
+  await cp(join(root, 'src/portal-state.mjs'), join(output, 'assets/portal-state.mjs'));
+  for (const file of ['portal-context.mjs', 'portal-message-search.js', 'project-workspace-client.js', 'project-workspace-state.mjs', 'project-brief-draft.mjs', 'meeting-request-client.js', 'meeting-time.mjs']) await cp(join(root, 'src', file), join(output, 'assets', file));
+  await writeFile(join(output, 'assets/project-index.json'), JSON.stringify(projects.map(({ slug, name }) => ({ slug, name }))));
+}
 const xmlEscape = text => text.replace(/[&<>"]/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[character]);
 const sitemap = origin && !site.isPlaceholder ? pages.filter(page => page.path !== '/404.html' && !page.redirectTo && !page.noindex).map(page => `<url><loc>${xmlEscape(new URL(page.path, origin).href)}</loc></url>`).join('') : '';
 await writeFile(join(output, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${sitemap}</urlset>`);
 await writeFile(join(output, 'robots.txt'), `User-agent: *\nAllow: /\n${origin && !site.isPlaceholder ? `Sitemap: ${origin}/sitemap.xml\n` : ''}`);
-console.log(`Built ${pages.length} pages in dist${site.isPlaceholder ? ' (draft, noindex)' : ''}.`);
+console.log(`Built ${pages.length} pages in dist${site.isPlaceholder ? ' (draft, noindex)' : ''}${clientPortalEnabled ? '' : ' (client portal detached)'}.`);

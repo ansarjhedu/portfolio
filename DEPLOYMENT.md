@@ -14,9 +14,9 @@ Both processes require the same private environment and application database. Th
 ## Docker or a Node host
 
 1. Supply the keys from `.env.production.example` privately. On a Docker host, copy it to `.env.production` and fill it in. This file is ignored by Git and excluded from the image.
-2. Set `CONTACT_ORIGIN` and `PORTAL_ORIGIN` to the same exact HTTPS hosting URL, without a trailing slash. A provider subdomain is sufficient. Use the existing application database if the owner account and chats should carry over.
+2. Set `CONTACT_ORIGIN` to the exact HTTPS portfolio origin, without a trailing slash. The portfolio defaults to `PORTAL_ENABLED=false`; set `PORTAL_ENABLED=true` and `PORTAL_ORIGIN` only for a Node deployment intended to serve the client portal. Use the existing application database if the owner account and chats should carry over.
 3. Use a transaction-capable MongoDB cluster and a database user restricted to the application database. Allow the selected host's outbound addresses through the database network rules. Do not place a Mongo URI or SMTP password in build arguments, Docker layers, or public files.
-4. Run `npm ci`, `npm test`, and `npm run build` for a native Node deployment. Configure the web start command as `npm start` and a separate background process as `npm run worker`.
+4. Run `npm ci`, `npm test`, and `npm run build` for a native Node deployment. Configure the web start command as `npm start` and a separate background process as `npm run worker`. The worker is needed for the portal’s queued notifications and upload cleanup.
 5. For Docker, run `docker compose --env-file .env.production up --build -d`. The web container binds to the host's loopback port 8080; put an HTTPS reverse proxy in front of it. Both containers restart unless stopped. `docker compose down` stops the services and does not remove MongoDB records.
 6. Verify `/healthz`, owner sign-in, client OTP, return password sign-in, two-way chat, attachment download, contact inquiries, and email alerts at the public URL. Check the owner's Storage screen for failed or waiting alerts.
 
@@ -24,7 +24,7 @@ Production startup fails with setting names only if required MongoDB, SMTP, secr
 
 ## Hosting considerations
 
-A static-only upload of `dist/` cannot run the portal. The existing Sites configuration remains unchanged; its Worker runtime cannot directly use this application's MongoDB TCP driver and SMTP connections.
+A portfolio-only build omits `/portal/`, `/portal/inbox/`, portal browser assets, and portal API routes by default. The portal source and Node server implementation remain in this repository. Set `PORTAL_ENABLED=true` for a full Node deployment that intentionally serves it. The existing Sites configuration remains unchanged; its Worker runtime cannot directly use this application's MongoDB TCP driver and SMTP connections.
 
 A service such as Render can run a Docker web service plus a background worker. Review its current plans before creating services: Gmail SMTP uses port 465 or 587, and Render blocks these ports on free web services. See [Render SMTP restrictions](https://render.com/articles/can-i-send-email-over-smtp-from-render), [Docker services](https://render.com/docs/docker), and [background workers](https://render.com/docs/background-workers). No paid service has been created by this change.
 

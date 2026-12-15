@@ -26,7 +26,12 @@ export function createApplication({ directory, environment = process.env,
         response.end(request.method === 'HEAD' ? undefined : JSON.stringify({ ok: true })); return;
       }
       if (pathname === '/api/contact' || pathname === '/api/contact/') { await contactHandler(request, response); return; }
-      if (pathname === '/api/portal' || pathname.startsWith('/api/portal/')) { await portalHandler(request, response); return; }
+      if (pathname === '/api/portal' || pathname.startsWith('/api/portal/')) {
+        if (environment.PORTAL_ENABLED !== 'true') {
+          response.writeHead(404, { ...baseHeaders, 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }).end(JSON.stringify({ ok: false, message: 'Endpoint not found.' })); return;
+        }
+        await portalHandler(request, response); return;
+      }
       if (pathname === '/api' || pathname.startsWith('/api/')) {
         response.writeHead(404, { ...baseHeaders, 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }).end(JSON.stringify({ ok: false, message: 'Endpoint not found.' })); return;
       }
