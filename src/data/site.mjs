@@ -1,192 +1,80 @@
-// Replace the identity fields and illustrative projects with your own details.
+import { shopifyThemesBadge } from './shopify-projects.mjs';
+
 export const site = {
-  name: 'Your Name',
-  initials: 'YN',
+  name: 'Muhammad Ansar',
+  initials: 'MA',
   role: 'Full-stack Developer',
   headline: 'Full-stack developer for SaaS and web apps.',
-  intro: 'I turn product ideas into working software, from interface to API.',
-  email: '',
-  siteUrl: 'https://fullstack-portfolio-studio.archedchestnut16.chatgpt.site',
-  location: '',
+  intro: 'I build SaaS products, content platforms, and web tools from the interface through the API and data layer.',
+  email: 'ansarjhedu@gmail.com',
+  siteUrl: '',
+  location: 'Pakistan',
   timezone: '',
   resumeUrl: '',
+  cvUrl: '/downloads/muhammad-ansar-cv.pdf',
   availability: 'Open to remote roles and international projects',
-  githubUrl: '',
-  linkedinUrl: '',
-  degree: 'Bachelor’s degree in Information Technology',
+  githubUrl: 'https://github.com/ansarjhedu',
+  linkedinUrl: 'https://www.linkedin.com/in/ansar-jhedu/',
+  portrait: {
+    src: '/assets/profile/muhammad-ansar.jpg',
+    width: 896,
+    height: 1195,
+    alt: 'Muhammad Ansar, full-stack developer, wearing a dark suit outdoors.',
+  },
+  degree: 'Bachelor’s degree in Information Technology (in progress)',
+  university: 'University of Education, Lahore',
+  educationPeriod: '2023–2027 · Expected completion April/May 2027',
   isPlaceholder: true,
 };
 
-export const projects = [
+export { projects } from './projects.mjs';
+
+export const experience = [
   {
-    slug: 'team-workspace',
-    title: 'A clear start for every new team.',
-    category: 'Web apps',
-    serviceSlug: 'saas-development',
-    summary: 'An illustrative SaaS workspace connecting onboarding, team access, and a MERN application.',
-    stack: ['MongoDB', 'Express', 'React', 'Node.js'],
-    image: '/assets/work/saas.svg',
-    imageAlt: 'Illustrative SaaS workspace showing setup progress, invitations, and team permissions.',
-    label: 'Illustrative project',
-    role: 'Example scope covering the React interface, API, data model, and handoff.',
-    problem: 'A new team needs to create a workspace, invite colleagues, and understand what each person can access. This illustrative brief explores how to make those steps clear across the interface and backend.',
-    approach: [
-      'Map the setup flow from the first workspace to the first invited teammate.',
-      'Model workspaces, memberships, and invitation states before designing the API.',
-      'Build interface states for loading, completed setup, expired invitations, and permission errors.',
-      'Document the request flow and the checks required before a release.',
+    title: 'Associate Web Developer',
+    organization: 'Encoders Studio',
+    dates: 'Mar 1, 2026 – Present',
+    location: 'Lahore, Pakistan · On-site',
+    summary: 'Develop client websites and storefront features across WordPress and Shopify, turning publishing and product requirements into reusable templates and practical editing controls.',
+    responsibilities: [
+      'Build reusable Shopify page, product, and collection templates around content and catalog requirements.',
+      'Create Shopify publishing workflows with metafield-driven categories, filtered article listings, and editor-controlled content ordering.',
+      'Build Shopify product configuration with variant-specific color and finish options, conditional inputs, and customer preferences preserved in cart and order details.',
+      'Develop and update WordPress website pages and content layouts for consulting, product-supply, insurance, and local-service clients.',
     ],
-    outcomes: [
-      'A visible setup checklist with a clear next action.',
-      'A defined boundary between workspace membership and application access.',
-      'A documented workflow that can be reviewed alongside the interface.',
-    ],
-    decisions: [
-      {
-        title: 'Permissions at the API boundary',
-        body: 'The example places access checks alongside each protected operation so the interface can explain an action without becoming the authority for it.',
-      },
-      {
-        title: 'Make incomplete setup recoverable',
-        body: 'Workspace and invitation states let a returning user continue setup and help the interface explain what is still required.',
-      },
-      {
-        title: 'Keep the handoff inspectable',
-        body: 'A real case study can add a request diagram, tests for membership boundaries, and a short guide to running the application.',
-      },
-    ],
-    liveUrl: '',
-    repoUrl: '',
-    featured: true,
+    source: 'https://www.linkedin.com/in/ansar-jhedu/',
+    sourceLabel: 'LinkedIn profile',
   },
   {
-    slug: 'field-supply',
-    title: 'A storefront the owner can manage.',
-    category: 'E-commerce',
-    serviceSlug: 'shopify-development',
-    summary: 'An illustrative Shopify storefront with focused product pages and an editable theme.',
-    stack: ['Shopify', 'Theme customization', 'Responsive UI'],
-    image: '/assets/work/shopify.svg',
-    imageAlt: 'Illustrative Shopify product page with a canvas bag, product options, and a purchase action.',
-    label: 'Illustrative project',
-    role: 'Example scope covering storefront presentation, product states, and theme editing.',
-    problem: 'A small store needs product pages that make options easy to understand and a theme its owner can update. This illustrative brief explores both the buying journey and the editing workflow.',
-    approach: [
-      'Map the product information a visitor needs before selecting an option.',
-      'Create reusable theme sections for product details, supporting information, and related items.',
-      'Check small-screen behavior, unavailable options, and empty or loading states.',
-      'Prepare a short editing guide and a launch checklist.',
+    title: 'Web Development Intern',
+    organization: 'Encoders Studio',
+    dates: 'Dec 1, 2025 – Mar 1, 2026',
+    location: 'Lahore, Pakistan · On-site',
+    summary: 'Supported WordPress and Shopify website development while building practical experience with CMS and storefront workflows.',
+    tasks: [
+      'Built and updated website pages, storefront sections, and CMS content.',
+      'Assisted with theme templates, navigation, and responsive styling.',
+      'Checked page layouts and storefront changes on desktop and mobile.',
     ],
-    outcomes: [
-      'A product layout with clear option selection and supporting information.',
-      'Reusable sections that give the store owner control over routine content changes.',
-      'A handoff structure covering theme editing and launch checks.',
-    ],
-    decisions: [
-      {
-        title: 'Reusable sections for routine changes',
-        body: 'The example gives product storytelling and supporting content their own theme sections so an owner can update them through a familiar editing workflow.',
-      },
-      {
-        title: 'Design around product states',
-        body: 'A real implementation should make option availability, product images, and the current selection consistent across the page.',
-      },
-      {
-        title: 'Review the entire buying path',
-        body: 'The final case study can show the product page on mobile, the basket handoff, and the checks performed within the chosen Shopify setup.',
-      },
-    ],
-    liveUrl: '',
-    repoUrl: '',
-    featured: true,
+    source: 'https://www.linkedin.com/in/ansar-jhedu/',
+    sourceLabel: 'LinkedIn profile',
   },
   {
-    slug: 'studio-cms',
-    title: 'A website the team can keep current.',
-    category: 'CMS',
-    serviceSlug: 'wordpress-development',
-    summary: 'An illustrative WordPress website built around reusable pages and a clear publishing workflow.',
-    stack: ['WordPress', 'CMS development', 'Responsive UI'],
-    image: '/assets/work/wordpress.svg',
-    imageAlt: 'Illustrative WordPress studio website showing a featured project and a simple content editing workflow.',
-    label: 'Illustrative project',
-    role: 'Example scope covering page structure, reusable templates, and content handoff.',
-    problem: 'A studio needs to publish work and update services without rebuilding each page. This illustrative brief focuses on a flexible content structure and predictable editing experience.',
-    approach: [
-      'Inventory the pages and content types the team needs to maintain.',
-      'Define reusable sections with a consistent reading order and responsive behavior.',
-      'Create templates for work, services, and supporting content.',
-      'Document publishing steps, image preparation, and routine updates.',
-    ],
-    outcomes: [
-      'A consistent structure across the studio’s core pages.',
-      'Reusable content sections for routine publishing.',
-      'An editing guide that explains how to add work and update a page.',
-    ],
-    decisions: [
-      {
-        title: 'Model content before individual pages',
-        body: 'The example begins with projects, services, and page sections so the same information can be presented consistently throughout the site.',
-      },
-      {
-        title: 'Give editors meaningful choices',
-        body: 'A real build can show the controls available to the content team and explain how each one supports a recurring publishing task.',
-      },
-      {
-        title: 'Prepare a practical handoff',
-        body: 'The final case study can include a publishing walkthrough, responsive screenshots, and the launch checks completed for the actual website.',
-      },
-    ],
-    liveUrl: '',
-    repoUrl: '',
-    featured: true,
-  },
-  {
-    slug: 'field-notes',
-    title: 'Make the next step clear in the field.',
-    category: 'Apps',
-    serviceSlug: 'application-development',
-    summary: 'An illustrative mobile and desktop workflow for completing a site visit and recording the result.',
-    stack: ['Application development', 'Mobile UX', 'Desktop UX'],
-    image: '/assets/work/app.svg',
-    imageAlt: 'Illustrative field app displaying a site visit checklist, notes, and the next task.',
-    label: 'Illustrative project',
-    role: 'Example scope covering task flow, interface states, and platform decisions.',
-    problem: 'A person completing a site visit needs to record progress and understand what remains before submitting a report. This illustrative brief explores a focused workflow across mobile and desktop screens.',
-    approach: [
-      'Map the visit from arrival through recording notes and completing a report.',
-      'Define task states and explain what happens when required information is missing.',
-      'Adapt the workflow to a phone in the field and a larger review screen.',
-      'Document platform choices and recovery behavior for interrupted work.',
-    ],
-    outcomes: [
-      'A task list that makes progress and the next action visible.',
-      'A consistent structure for capturing visit notes and reviewing a report.',
-      'A place to document platform decisions and incomplete-work handling.',
-    ],
-    decisions: [
-      {
-        title: 'Keep the main task visible',
-        body: 'The example puts the visit checklist and current task within easy reach, with supporting information available when needed.',
-      },
-      {
-        title: 'Choose the platform from the workflow',
-        body: 'A real project can explain the device requirements, deployment constraints, and the development stack selected to meet them.',
-      },
-      {
-        title: 'Explain interrupted work',
-        body: 'The final case study can demonstrate how unsaved changes, draft reports, and incomplete submissions behave on the actual platform.',
-      },
-    ],
-    liveUrl: '',
-    repoUrl: '',
-    featured: false,
+    title: 'Freelance Web Developer',
+    organization: 'Local client',
+    dates: 'Jan–Feb 2025',
+    location: 'Lahore, Pakistan',
+    summary: 'Developed PetFood, a MERN storefront with a product catalog, cart, customer orders, and seller tools for products and order management.',
+    source: 'https://github.com/ansarjhedu/portfolio/blob/53fcbae135abf15b1b565b1afad6c8dd62bf6c92/src/App.jsx#L60-L74',
+    sourceLabel: 'Project and role history',
   },
 ];
 
 export const services = [
   {
     slug: 'saas-development',
+    resumeUrl: '/downloads/muhammad-ansar-full-stack-developer-resume.pdf',
+    resumeLabel: 'Full Stack Developer',
     title: 'MERN & SaaS development',
     shortTitle: 'Web apps & SaaS',
     summary: 'Build a product workflow from the React interface to the API and database.',
@@ -206,11 +94,14 @@ export const services = [
   },
   {
     slug: 'shopify-development',
+    resumeUrl: '/downloads/muhammad-ansar-shopify-developer-resume.pdf',
+    resumeLabel: 'Shopify Developer',
     title: 'Shopify development',
     shortTitle: 'Shopify stores',
-    summary: 'Create a storefront with considered product pages and a manageable theme.',
+    badge: shopifyThemesBadge,
+    summary: 'Customize Shopify themes, product options, and how your team publishes content.',
     icon: 'shopping-bag',
-    lead: 'Build or improve a Shopify storefront around the products you sell and the content your team needs to maintain.',
+    lead: 'Shopify theme development for the products you sell and the content your team maintains, from collection templates and product variant controls to pages driven by metafields.',
     deliverables: ['Storefront and product page scope', 'Theme sections and customization', 'Responsive product and navigation states', 'Editing guide and launch checklist'],
     process: [
       { title: 'Review the store', body: 'Understand the catalog, current theme, editing workflow, and the changes you need.' },
@@ -225,6 +116,8 @@ export const services = [
   },
   {
     slug: 'wordpress-development',
+    resumeUrl: '/downloads/muhammad-ansar-cms-developer-resume.pdf',
+    resumeLabel: 'CMS Developer',
     title: 'WordPress development',
     shortTitle: 'WordPress websites',
     summary: 'Build a website with reusable pages and an editing workflow your team understands.',
@@ -244,6 +137,8 @@ export const services = [
   },
   {
     slug: 'application-development',
+    resumeUrl: '/downloads/muhammad-ansar-application-developer-resume.pdf',
+    resumeLabel: 'Application Developer',
     title: 'Mobile & desktop applications',
     shortTitle: 'Mobile & desktop apps',
     summary: 'Shape software around the tasks people need to complete on their devices.',
@@ -264,7 +159,7 @@ export const services = [
 ];
 
 export const capabilities = [
-  { title: 'Full-stack development', items: ['MongoDB', 'Express', 'React', 'Node.js', 'SaaS products'] },
-  { title: 'CMS & commerce', items: ['WordPress', 'Shopify', 'CMS development', 'Theme customization'] },
-  { title: 'Applications', items: ['Mobile apps', 'Desktop apps', 'Platform decisions', 'User workflows'] },
+  { title: 'Full-stack development', icon: 'code-xml', description: 'Product interfaces, APIs, and data models for web applications and SaaS workflows.', items: ['React', 'Next.js', 'TypeScript', 'JavaScript', 'Node.js', 'Express', 'MongoDB', 'Tailwind CSS'] },
+  { title: 'CMS & commerce', icon: 'store', description: 'Editable websites and storefronts, with reusable templates and controls for content and product options.', items: ['WordPress', 'Shopify', 'CMS development', 'Theme customization', 'Page metafields', 'Product variants'] },
+  { title: 'Applications & tooling', icon: 'devices', description: 'Android and desktop applications, browser tools, and the services that support their workflows.', items: ['Android', 'Kotlin', 'Python', 'Rust', 'Tauri', 'Chrome Extensions', 'Socket.IO', 'Vite'] },
 ];

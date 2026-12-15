@@ -1,0 +1,587 @@
+body.portal-page {
+  --background: #0b1020;
+  --foreground: #edf2ff;
+  --surface: #141d32;
+  --muted: #a8b5d0;
+  --border: #ffffff19;
+  --accent: #8de6f3;
+  color-scheme: dark;
+  background: #0b1020;
+  font-family: Inter, system-ui, sans-serif;
+}
+.portal-page .site-header, .portal-page .site-footer, .portal-page .scroll-progress { display: none; }
+.portal-page main { min-height: 100dvh; }
+.portal-root {
+  --portal-text: #edf2ff;
+  --portal-muted: #a8b5d0;
+  --portal-line: #ffffff18;
+  --portal-cyan: #8de6f3;
+  --portal-violet: #a5b4fc;
+  position: relative;
+  isolation: isolate;
+  min-height: 100dvh;
+  overflow: clip;
+  padding: 0 clamp(19px, 4vw, 60px) 28px;
+  background: radial-gradient(ellipse at 12% 15%, #263d6426 0, transparent 48%), #0b1020;
+  color: var(--portal-text);
+}
+.portal-root *, .portal-root *::before, .portal-root *::after { box-sizing: border-box; }
+.portal-root h1, .portal-root h2, .portal-root h3 { font-family: 'Space Grotesk', Inter, system-ui, sans-serif; }
+.portal-root button, .portal-root input, .portal-root textarea, .portal-root select { font-family: inherit; }
+.portal-root a { color: var(--portal-cyan); }
+.portal-root :focus-visible { outline: 2px solid var(--portal-cyan); outline-offset: 4px; }
+.portal-root [hidden] { display: none !important; }
+.portal-icon { display: block; width: 20px; height: 20px; flex: none; }
+.portal-ambient { position: absolute; z-index: -1; width: 450px; height: 450px; border-radius: 50%; filter: blur(110px); opacity: .19; pointer-events: none; }
+.portal-ambient-one { top: 3%; right: -10%; background: #6965e3; }
+.portal-ambient-two { top: 65%; left: -19%; background: #219cba; }
+.portal-topbar { display: flex; align-items: center; justify-content: space-between; gap: 18px; width: min(1380px, 100%); min-height: 94px; margin-inline: auto; border-bottom: 1px solid var(--portal-line); }
+.portal-home { display: inline-flex; align-items: center; gap: 12px; color: var(--portal-text) !important; font-family: 'Space Grotesk', sans-serif; font-size: 21px; font-weight: 600; text-decoration: none; letter-spacing: -.04em; }
+.portal-home > .portal-icon { width: 35px; height: 35px; padding: 7px; border: 1px solid #a5b4fc30; border-radius: 11px; background: #a5b4fc12; color: var(--portal-violet); }
+.portal-home-light { color: var(--portal-muted); font-size: 16px; font-weight: 400; letter-spacing: -.02em; }
+.portal-quiet-link { font-size: 14px; text-underline-offset: 5px; text-decoration-color: #8de6f34d; }
+.portal-entry { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(350px, .9fr); align-items: center; gap: clamp(40px, 7vw, 100px); width: min(1190px, 100%); margin: 28px auto 28px; animation: portal-appear 400ms ease both; }
+.portal-intro { min-width: 0; }
+.portal-eyebrow { display: flex; align-items: center; gap: 8px; margin-bottom: 18px; color: var(--portal-violet); font-size: 14px; font-weight: 500; }
+.portal-eyebrow .portal-icon { width: 15px; height: 15px; }
+.portal-intro h1 { max-width: 17ch; color: var(--portal-text); font-size: clamp(40px, 4.1vw, 58px); line-height: 1.08; font-weight: 500; letter-spacing: -.055em; text-wrap: balance; }
+.portal-intro h1 > span { color: var(--portal-cyan); }
+.portal-intro-lead { max-width: 39ch; margin-top: 18px; color: var(--portal-muted); font-size: 16px; line-height: 1.7; }
+.portal-person { display: flex; gap: 15px; align-items: center; margin-top: 35px; }
+.portal-person img { width: 62px; height: 62px; border: 2px solid #ffffff2b; border-radius: 50%; object-fit: cover; object-position: center 23%; }
+.portal-person > div > strong { display: block; color: var(--portal-text); font-size: 15px; font-weight: 600; }
+.portal-person > div > span { display: block; margin-top: 2px; color: var(--portal-muted); font-size: 13px; }
+.portal-presence { display: flex; align-items: center; gap: 6px; margin-top: 5px; color: #b0bed6; font-size: 12px; }
+.portal-presence i { width: 6px; height: 6px; border-radius: 50%; background: #92a0b7; }
+.portal-presence[data-status="available"] { color: #9be5cb; }
+.portal-presence[data-status="available"] i { background: #8cdaba; box-shadow: 0 0 0 3px #8cdaba12; }
+.portal-presence[data-status="busy"] { color: #e7c78e; }
+.portal-presence[data-status="busy"] i { background: #e7c78e; }
+.portal-space-preview { position: relative; max-width: 500px; margin-top: 26px; border: 1px solid #a8bdff26; border-radius: 20px; background: linear-gradient(140deg, #192742a6, #121c3280); box-shadow: 0 20px 50px #02091924; overflow: hidden; }
+.portal-space-preview .portal-person { margin: 0; padding: 14px 20px; gap: 12px; border-bottom: 1px solid #a8bdff14; }
+.portal-space-preview .portal-person img { width: 48px; height: 48px; }
+.portal-space-preview .portal-person > div > strong { line-height: 1.35; }
+.portal-space-preview .portal-person > div > span { line-height: 1.4; }
+.portal-space-preview .portal-presence { line-height: 1.4; }
+.portal-person-lock { display: grid; place-items: center; width: 34px; height: 34px; margin-left: auto; border: 1px solid #a8bdff26; border-radius: 11px; color: #a9badb; }
+.portal-person-lock .portal-icon { width: 17px; height: 17px; }
+.portal-space-scene { position: relative; height: 135px; margin: 0 20px; }
+.portal-scene-orbit { position: absolute; width: 185px; height: 185px; left: 33%; top: -10px; border: 1px solid #8de6f318; border-radius: 50%; background: radial-gradient(circle, #7d99f51a, transparent 68%); }
+.portal-scene-orbit::before { content: ''; position: absolute; inset: 17px; border: 1px dashed #a5b4fc1c; border-radius: 50%; }
+.portal-scene-message { position: absolute; display: flex; align-items: center; gap: 12px; top: 20px; left: 2%; width: 67%; padding: 14px; border: 1px solid #afc4ff30; border-radius: 14px 14px 14px 4px; background: linear-gradient(115deg, #273e64, #24334f); box-shadow: 0 12px 30px #060e232b; transform: rotate(-3deg); }
+.portal-scene-avatar { display: grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: 10px; background: #a5b4fc24; color: #ccdaff; }
+.portal-scene-message > div { flex: 1; }
+.portal-scene-message i { display: block; height: 5px; margin-block: 5px; border-radius: 5px; background: #bdcfee54; }
+.portal-scene-message i:nth-child(2) { width: 80%; background: #bdcfee30; }
+.portal-scene-message i:last-child { width: 52%; background: #bdcfee30; }
+.portal-scene-file { position: absolute; display: flex; align-items: center; gap: 10px; top: 60px; right: 0; width: 68%; padding: 13px 14px; border: 1px solid #bde6f26b; border-radius: 13px; background: #d6eaf1; color: #162b42; box-shadow: 0 12px 30px #030c2838; transform: rotate(3deg); }
+.portal-scene-file > span { display: grid; place-items: center; width: 34px; height: 38px; border: 1px solid #8bafc254; border-radius: 8px; background: #ffffff85; color: #2c6982; }
+.portal-scene-file strong { display: block; font-size: 14px; font-weight: 600; }
+.portal-scene-file small { display: block; margin-top: 2px; font-size: 12px; color: #4d6579; }
+.portal-scene-file > .portal-icon { width: 17px; margin-left: auto; color: #31756d; }
+.portal-scene-link { position: absolute; display: flex; align-items: center; gap: 8px; top: 98px; left: 2%; padding: 8px 11px; border: 1px solid #a5b4fc3b; border-radius: 8px; background: #202d4a; color: #d3dffc; box-shadow: 0 8px 20px #030c2826; font-size: 12px; transform: rotate(-2deg); }
+.portal-scene-link .portal-icon { width: 15px; height: 15px; color: #adbfff; }
+.portal-scene-link i { width: 26px; height: 4px; margin-left: 4px; border-radius: 3px; background: #c1d3f340; }
+.portal-space-tags { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; padding: 15px 20px 17px; }
+.portal-space-tags > span { display: inline-flex; align-items: center; gap: 6px; color: #b7c8e4; font-size: 12px; white-space: nowrap; }
+.portal-space-tags .portal-icon { width: 14px; height: 14px; color: #9cd5e1; }
+.portal-glass { border: 1px solid #ffffff20; background: linear-gradient(145deg, #1b2944d9, #131c30de); box-shadow: 0 24px 70px #00000030, inset 0 1px 0 #ffffff0a; backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); }
+.portal-auth-card { position: relative; min-width: 0; padding: 32px; border-radius: 24px; }
+.portal-auth-card::before { content: ''; position: absolute; top: -1px; left: 25%; right: 25%; height: 1px; background: linear-gradient(90deg, transparent, #b4c1ff8c, transparent); }
+.portal-auth-heading { display: flex; align-items: center; gap: 12px; margin-bottom: 25px; }
+.portal-auth-symbol { display: grid; place-items: center; width: 38px; height: 38px; border: 1px solid #a5b4fc24; border-radius: 12px; background: #a5b4fc10; color: var(--portal-violet); }
+.portal-small-label { color: var(--portal-muted); font-size: 12px; font-weight: 500; }
+.portal-auth-form > h2 { max-width: 20ch; font-size: 26px; font-weight: 500; line-height: 1.25; letter-spacing: -.04em; }
+.portal-auth-form > p:first-of-type { margin-top: 10px; margin-bottom: 27px; color: var(--portal-muted); font-size: 14px; line-height: 1.75; }
+.portal-field { display: grid; gap: 8px; margin-top: 19px; }
+.portal-field > label, .portal-settings label { color: #e0e8fa; font-size: 13px; font-weight: 500; }
+.portal-field > label > span, .portal-settings label > span { color: #91a0bc; font-weight: 400; }
+.portal-root input:not([type="file"]), .portal-root textarea, .portal-root select { width: 100%; min-width: 0; border: 1px solid #ffffff20; border-radius: 10px; background: #0b1326a8; color: var(--portal-text); padding: 12px 13px; font-size: 16px; line-height: 1.5; transition: border-color 160ms, box-shadow 160ms; }
+.portal-root input::placeholder, .portal-root textarea::placeholder { color: #8999b5; opacity: 1; font-size: 14px; }
+.portal-root textarea { resize: vertical; min-height: 92px; }
+.portal-root input:focus, .portal-root textarea:focus, .portal-root select:focus { outline: none; border-color: #8de6f37d; box-shadow: 0 0 0 3px #67e8f90c; }
+.portal-root input:disabled, .portal-root textarea:disabled { opacity: .55; }
+.portal-verification-note { display: flex; gap: 8px; align-items: start; margin-block: 21px; color: #acbbd5; font-size: 12px; line-height: 1.7; }
+.portal-verification-note .portal-icon { margin-top: 2px; width: 14px; height: 14px; color: #a5b4fc; }
+.portal-button { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; border: 1px solid #ffffff26; border-radius: 10px; padding: 11px 18px; background: #ffffff08; color: var(--portal-text); font-size: 14px; font-weight: 600; line-height: 1.5; text-decoration: none; cursor: pointer; transition: border-color 160ms, background 160ms, transform 160ms; }
+.portal-button-primary { border-color: #c3d2ff55; background: linear-gradient(110deg, #a7baff, #9adeeb); color: #0e1730; box-shadow: 0 4px 18px #81afff13; }
+.portal-auth-form > .portal-button { width: 100%; }
+.portal-button:disabled { opacity: .6; cursor: default; }
+.portal-button:not(:disabled):hover { transform: translateY(-1px); filter: brightness(1.06); }
+.portal-button:active { transform: translateY(0); }
+.portal-button-spinner { display: none; width: 16px; height: 16px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: portal-spin .7s linear infinite; }
+.portal-button[aria-busy="true"] .portal-button-spinner { display: inline-block; }
+.portal-form-error { color: #f4b7b8; font-size: 13px; line-height: 1.7; margin-top: 12px; overflow-wrap: anywhere; }
+.portal-form-error:empty { display: none; }
+.portal-auth-footer { display: flex; align-items: start; gap: 7px; margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--portal-line); color: #8f9fbc; font-size: 11px; line-height: 1.7; }
+.portal-auth-footer .portal-icon { margin-top: 2px; width: 13px; height: 13px; }
+.portal-code-form > p > strong { color: var(--portal-text); font-weight: 500; overflow-wrap: anywhere; }
+.portal-root .portal-code-input { padding-block: 17px; text-align: center; font-family: 'Space Grotesk', monospace; font-size: 30px; letter-spacing: .35em; }
+.portal-field-hint { color: var(--portal-muted); font-size: 12px; line-height: 1.7; }
+.portal-code-form > .portal-button { margin-top: 24px; }
+.portal-code-actions { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 20px; }
+.portal-text-button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 34px; padding: 3px 0; border: 0; background: transparent; color: var(--portal-cyan); font-size: 13px; line-height: 1.5; cursor: pointer; }
+.portal-text-button .portal-icon { width: 16px; height: 16px; }
+.portal-text-button:disabled { opacity: .4; cursor: default; }
+.portal-code-countdown { margin-top: 10px; color: var(--portal-muted); font-size: 12px; }
+.portal-auth-unavailable { margin-top: 20px; padding: 15px; border: 1px solid #a5b4fc2c; border-radius: 10px; background: #a5b4fc09; color: #c4d0e6; font-size: 13px; line-height: 1.7; }
+.portal-auth-unavailable .portal-quiet-link { display: inline-block; margin-top: 8px; font-size: 13px; }
+.portal-auth-card.portal-glass { --portal-text: #182641; --portal-muted: #53647c; --portal-cyan: #2849bd; --portal-violet: #3e58c9; --portal-line: #d5deed; color-scheme: light; padding: 30px; border: 1px solid #ffffffd9; border-radius: 24px; background: linear-gradient(155deg, #f6f9ff, #e9f0fc); color: var(--portal-text); box-shadow: 0 28px 70px #02071966, 0 0 0 8px #c3d2ff08, inset 0 1px 0 white; }
+.portal-auth-card::before { left: 25px; right: 25px; background: linear-gradient(90deg, transparent, #fff, transparent); }
+.portal-auth-card .portal-auth-heading { margin-bottom: 20px; }
+.portal-auth-card .portal-auth-symbol { width: 36px; height: 36px; background: #e0e7fb; border-color: #c3d0f1; color: #3d56b7; }
+.portal-auth-card .portal-small-label { color: #4f607a; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+.portal-auth-card .portal-auth-form > h2 { color: #15213d; font-size: 30px; font-weight: 600; }
+.portal-auth-card .portal-auth-form > p:first-of-type { margin: 8px 0 24px; line-height: 1.6; }
+.portal-auth-card .portal-field { margin-top: 0; gap: 9px; }
+.portal-auth-card .portal-field > label { color: #263852; font-size: 14px; font-weight: 600; }
+.portal-auth-card .portal-field > label > span { color: #5a6d88; }
+.portal-auth-card input:not([type="file"]), .portal-auth-card textarea { min-height: 52px; border: 1px solid #afbed5; border-radius: 11px; background: #fff; color: #192a45; box-shadow: 0 2px 3px #122a4c03; transition: border-color 180ms, box-shadow 180ms, background 180ms, transform 180ms; }
+.portal-auth-card input::placeholder, .portal-auth-card textarea::placeholder { color: #60718a; font-size: 14px; }
+.portal-auth-card input:not(:disabled):hover, .portal-auth-card textarea:not(:disabled):hover { border-color: #7b92b7; }
+.portal-auth-card input:focus, .portal-auth-card textarea:focus { outline: none; border-color: #4164cc; background: #fff; box-shadow: 0 0 0 4px #496bd51c, 0 3px 10px #254bb50b; transform: translateY(-1px); }
+.portal-auth-card input:user-invalid, .portal-auth-card textarea:user-invalid { border-color: #ba3c48; box-shadow: 0 0 0 3px #ba3c4812; }
+.portal-input-wrap { position: relative; }
+.portal-input-wrap > .portal-icon { position: absolute; z-index: 1; left: 15px; top: 50%; width: 19px; height: 19px; transform: translateY(-50%); color: #7286a6; pointer-events: none; transition: color 180ms; }
+.portal-input-wrap:focus-within > .portal-icon { color: #3156c2; }
+.portal-auth-card .portal-input-wrap > input { padding-left: 45px; }
+.portal-context-details { margin-top: 10px; border-bottom: 1px solid #d4deed; }
+.portal-context-details summary { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 48px; color: #4c5f7a; font-size: 14px; cursor: pointer; list-style: none; border-radius: 6px; }
+.portal-context-details summary::-webkit-details-marker { display: none; }
+.portal-context-details summary small { color: #65758d; font-size: 12px; }
+.portal-context-details summary > .portal-icon { width: 17px; height: 17px; transition: transform 200ms, color 200ms; }
+.portal-context-details summary:hover { color: #2549b9; }
+.portal-context-details[open] summary > .portal-icon { transform: rotate(45deg); color: #2549b9; }
+.portal-context-fields { display: grid; gap: 18px; padding: 8px 0 19px; animation: portal-appear 200ms ease both; }
+.portal-context-fields > p { color: #5a6d87; font-size: 12px; line-height: 1.6; }
+.portal-auth-card .portal-button-primary { position: relative; min-height: 52px; margin-top: 18px; border: 1px solid #3453bd; background: linear-gradient(110deg, #2e4fc6, #4365dc); color: #fff; box-shadow: 0 7px 18px #3655b82b, inset 0 1px 0 #ffffff26; overflow: hidden; transition: transform 180ms, box-shadow 180ms, background 180ms; }
+.portal-auth-card .portal-button-primary::after { content: ''; position: absolute; top: -60%; left: -90%; width: 60%; height: 220%; transform: skewX(-20deg); background: linear-gradient(90deg, transparent, #ffffff18, transparent); transition: left 450ms; pointer-events: none; }
+.portal-auth-card .portal-button-primary:not(:disabled):hover { transform: translateY(-2px); filter: none; background: linear-gradient(110deg, #2845b6, #3558d0); box-shadow: 0 11px 23px #3655b83d; }
+.portal-auth-card .portal-button-primary:not(:disabled):hover::after { left: 140%; }
+.portal-auth-card .portal-button-primary:not(:disabled):active { transform: translateY(0) scale(.99); box-shadow: 0 3px 9px #3655b82b; }
+.portal-auth-card .portal-button-primary:disabled { opacity: .7; }
+.portal-auth-card .portal-button-primary[aria-busy="true"] > .portal-icon { display: none; }
+.portal-auth-card :focus-visible { outline: 2px solid #3158c6; outline-offset: 4px; }
+.portal-auth-card .portal-verification-note { justify-content: center; align-items: center; gap: 6px; margin: 14px 0 0; color: #586a83; font-size: 12px; line-height: 1.6; }
+.portal-auth-card .portal-verification-note .portal-icon { margin: 0; color: #546b96; }
+.portal-auth-card .portal-auth-footer { align-items: center; justify-content: center; margin-top: 23px; padding-top: 18px; color: #546680; font-size: 12px; }
+.portal-auth-card .portal-auth-footer .portal-icon { margin: 0; color: #4c6590; width: 15px; height: 15px; }
+.portal-auth-card .portal-form-error { color: #ac2539; font-size: 14px; }
+.portal-auth-card .portal-text-button { min-height: 44px; color: #2d4eb7; font-size: 14px; }
+.portal-auth-card .portal-text-button:hover { color: #1b3695; text-decoration: underline; text-underline-offset: 4px; }
+.portal-auth-card .portal-auth-unavailable { background: #fff; border-color: #bdcce7; color: #3d536f; }
+.portal-auth-card .portal-field-hint, .portal-auth-card .portal-code-countdown { color: #53647c; font-size: 12px; }
+.portal-loading { display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 380px; color: var(--portal-muted); font-size: 15px; }
+.portal-loader { width: 22px; height: 22px; border: 2px solid #ffffff26; border-top-color: var(--portal-violet); border-radius: 50%; animation: portal-spin .8s linear infinite; }
+.portal-workspace { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); width: min(1380px, 100%); height: min(790px, calc(100dvh - 145px)); min-height: 560px; margin: 24px auto 0; border-radius: 20px; overflow: hidden; animation: portal-appear 350ms ease both; }
+.portal-root[data-role="owner"] .portal-workspace { grid-template-columns: 294px minmax(0, 1fr); }
+.portal-root[data-resources-open="true"] .portal-workspace { grid-template-columns: minmax(0, 1fr) 290px; }
+.portal-root[data-role="owner"][data-resources-open="true"] .portal-workspace { grid-template-columns: 270px minmax(0, 1fr) 270px; }
+.portal-sidebar { display: flex; flex-direction: column; min-width: 0; min-height: 0; border-right: 1px solid var(--portal-line); background: #0c152879; }
+.portal-sidebar-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 23px 20px 17px; }
+.portal-sidebar-heading h2 { margin-top: 5px; font-size: 22px; font-weight: 500; letter-spacing: -.04em; }
+.portal-icon-button { display: inline-grid; place-items: center; width: 38px; height: 38px; flex: none; padding: 0; border: 1px solid transparent; border-radius: 10px; background: transparent; color: #b9c7df; cursor: pointer; transition: background 160ms, border-color 160ms; }
+.portal-icon-button:hover { background: #ffffff09; border-color: #ffffff17; }
+.portal-search { position: relative; display: flex; align-items: center; margin: 0 17px 16px; }
+.portal-search > .portal-icon { position: absolute; left: 12px; width: 16px; height: 16px; color: #8496b4; }
+.portal-search input { padding: 10px 10px 10px 36px !important; background: #ffffff04 !important; font-size: 13px !important; }
+.portal-search input::placeholder { font-size: 12px !important; }
+.portal-inbox-filters { display: flex; gap: 16px; padding: 0 21px 12px; border-bottom: 1px solid var(--portal-line); }
+.portal-inbox-filters > button { display: inline-flex; align-items: center; gap: 6px; min-height: 30px; border: 0; border-bottom: 2px solid transparent; padding: 0 0 7px; background: transparent; color: #91a2c0; font-size: 12px; cursor: pointer; }
+.portal-inbox-filters > button[aria-pressed="true"] { color: var(--portal-cyan); border-bottom-color: var(--portal-cyan); }
+.portal-inbox-filters button > span:not(:empty) { min-width: 18px; border-radius: 5px; background: #8de6f315; color: var(--portal-cyan); text-align: center; font-size: 10px; }
+.portal-conversations { flex: 1; min-height: 0; overflow-y: auto; padding: 8px; }
+.portal-conversation { display: flex; align-items: start; gap: 11px; width: 100%; padding: 15px 11px; border: 1px solid transparent; border-radius: 12px; background: transparent; color: var(--portal-text); text-align: left; cursor: pointer; }
+.portal-conversation:hover { background: #ffffff04; }
+.portal-conversation[aria-pressed="true"] { border-color: #a5b4fc27; background: #a5b4fc0b; }
+.portal-avatar-initial { display: grid; place-items: center; width: 38px; height: 38px; flex: none; border: 1px solid #a5b4fc29; border-radius: 12px; background: #a5b4fc12; color: #c7d3ff; font-size: 14px; font-weight: 500; }
+.portal-conversation-copy { min-width: 0; flex: 1; }
+.portal-conversation-line { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.portal-conversation-line strong { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; font-weight: 500; }
+.portal-conversation-line time { color: #7f91b1; font-size: 10px; white-space: nowrap; }
+.portal-conversation-snippet { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 5px; }
+.portal-conversation-snippet > span:first-child { overflow: hidden; color: #8f9fbd; font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+.portal-unread { display: grid; place-items: center; width: 18px; height: 18px; flex: none; border-radius: 50%; background: #a5b4fc; color: #10172b; font-size: 10px; font-weight: 600; }
+.portal-sidebar-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px; border-top: 1px solid var(--portal-line); }
+.portal-self-label { min-width: 0; color: #8596b4; font-size: 10px; }
+.portal-self-label > span { display: block; max-width: 160px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11px; }
+.portal-sidebar-footer .portal-text-button { font-size: 11px; }
+.portal-chat { display: flex; flex-direction: column; min-height: 0; min-width: 0; background: linear-gradient(160deg, #121c3073, #0d162a73); }
+.portal-chat-header { display: flex; align-items: center; gap: 12px; min-height: 88px; padding: 16px 24px; border-bottom: 1px solid var(--portal-line); background: #19253c5c; }
+.portal-chat-avatar { display: grid; place-items: center; width: 43px; height: 43px; flex: none; }
+.portal-chat-avatar img { width: 43px; height: 43px; border: 1px solid #ffffff29; border-radius: 50%; object-fit: cover; object-position: center 23%; }
+.portal-chat-person { min-width: 0; flex: 1; }
+.portal-chat-person h2 { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 17px; font-weight: 500; letter-spacing: -.02em; }
+.portal-chat-person p { overflow: hidden; margin-top: 2px; color: #9aabc6; font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+.portal-chat-actions { display: flex; gap: 4px; align-items: center; }
+.portal-chat-actions .portal-text-button { margin-right: 5px; font-size: 11px; }
+.portal-chat-notice { display: flex; align-items: center; gap: 8px; padding: 11px 24px; border-bottom: 1px solid #ffffff08; color: #91a3c1; font-size: 11px; line-height: 1.6; }
+.portal-chat-notice .portal-icon { width: 13px; height: 13px; }
+.portal-timeline { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior-y: contain; padding: 24px; scroll-behavior: smooth; }
+.portal-chat-welcome { display: grid; justify-items: center; align-content: center; min-height: 100%; max-width: 380px; margin: auto; padding: 35px 8px; text-align: center; }
+.portal-welcome-icon { display: grid; place-items: center; width: 60px; height: 60px; border: 1px solid #a5b4fc29; border-radius: 19px; margin-bottom: 22px; background: #a5b4fc0c; color: #b4c4ff; }
+.portal-welcome-icon .portal-icon { width: 26px; height: 26px; }
+.portal-chat-welcome h3 { font-size: 22px; font-weight: 500; }
+.portal-chat-welcome p { margin-top: 13px; color: #96a8c5; font-size: 14px; line-height: 1.8; }
+.portal-chat-welcome > span:last-child { display: flex; align-items: center; gap: 6px; margin-top: 21px; color: #7589aa; font-size: 11px; }
+.portal-chat-welcome > span:last-child .portal-icon { width: 12px; height: 12px; }
+.portal-message { display: flex; flex-direction: column; align-items: flex-start; margin-bottom: 21px; animation: portal-message-in 180ms ease both; }
+.portal-message[data-own="true"] { align-items: flex-end; }
+.portal-message-author { margin-bottom: 6px; color: #9cacc9; font-size: 11px; }
+.portal-message-bubble { max-width: min(88%, 590px); padding: 13px 16px; border: 1px solid #ffffff13; border-radius: 3px 14px 14px; background: #1d2a41; color: #e4ebfa; overflow-wrap: anywhere; }
+.portal-message[data-own="true"] .portal-message-bubble { border-color: #a5b4fc20; border-radius: 14px 3px 14px 14px; background: linear-gradient(120deg, #2d3e67, #2c3b60); }
+.portal-message-body { margin: 0; font-size: 14px; line-height: 1.75; white-space: pre-wrap; }
+.portal-message-body a { text-decoration-color: #8de6f35c; word-break: break-word; }
+.portal-message time { margin-top: 6px; color: #7f91b1; font-size: 10px; }
+.portal-message-attachment { display: flex; align-items: center; gap: 10px; min-width: 0; margin-top: 9px; padding: 11px; border: 1px solid #ffffff13; border-radius: 9px; background: #ffffff05; color: #d8e5ff !important; font-size: 12px; text-decoration: none; }
+.portal-message-attachment span { min-width: 0; overflow-wrap: anywhere; }
+.portal-message-attachment small { display: block; color: #94a5c0; font-size: 10px; }
+.portal-message-attachment::before { content: ''; width: 13px; height: 17px; flex: none; border: 1px solid #a5b4fc80; border-radius: 3px; }
+.portal-load-earlier { display: block; margin: 0 auto 24px; }
+.portal-live-status { margin: 0; padding: 0 24px; color: #e4b7b0; font-size: 12px; line-height: 1.7; }
+.portal-live-status:empty { display: none; }
+.portal-composer { margin: 16px 20px 15px; padding: 13px 14px 10px; border: 1px solid #ffffff20; border-radius: 14px; background: #0d162ca6; box-shadow: 0 5px 20px #0000000a; }
+.portal-root .portal-composer > textarea { min-height: 50px; max-height: 150px; padding: 3px; border: 0; border-radius: 0; background: transparent; resize: vertical; font-size: 14px; box-shadow: none; }
+.portal-composer-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 13px; margin-top: 8px; }
+.portal-composer-toolbar > div { display: flex; align-items: center; gap: 10px; }
+.portal-attachment-button { position: relative; display: inline-flex; align-items: center; gap: 6px; min-height: 36px; color: #b6c5df; font-size: 12px; cursor: pointer; overflow: hidden; }
+.portal-attachment-button .portal-icon { width: 16px; height: 16px; }
+.portal-attachment-button input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.portal-attachment-button:focus-within { outline: 2px solid var(--portal-cyan); outline-offset: 3px; border-radius: 3px; }
+.portal-file-limit { color: #7689a8; font-size: 10px; }
+.portal-send { min-height: 38px; padding: 8px 13px; font-size: 12px; }
+.portal-send .portal-icon { width: 15px; height: 15px; }
+.portal-composer-hint { margin-top: 6px; color: #6f83a4; font-size: 10px; }
+.portal-pending-files { display: flex; flex-wrap: wrap; gap: 7px; padding: 0 0 11px; }
+.portal-pending-file { display: inline-flex; align-items: center; gap: 8px; max-width: 100%; border: 1px solid #ffffff20; border-radius: 7px; padding: 5px 7px 5px 10px; background: #a5b4fc08; color: #c6d4ec; font-size: 11px; }
+.portal-pending-file span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.portal-pending-file button { display: grid; place-items: center; width: 20px; height: 20px; padding: 0; border: 0; background: transparent; color: #abbad3; font-size: 17px; cursor: pointer; }
+.portal-resources { display: flex; flex-direction: column; min-width: 0; min-height: 0; border-left: 1px solid var(--portal-line); background: #10192cdd; }
+.portal-resources-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 88px; padding: 18px; }
+.portal-resources-header h2 { font-size: 17px; font-weight: 500; }
+.portal-resource-tabs { display: flex; gap: 15px; padding: 0 19px; border-bottom: 1px solid var(--portal-line); }
+.portal-resource-tabs button { min-height: 38px; padding: 3px 4px 9px; border: 0; border-bottom: 2px solid transparent; background: transparent; color: #91a3c1; font-size: 13px; cursor: pointer; }
+.portal-resource-tabs button[aria-selected="true"] { color: var(--portal-cyan); border-bottom-color: var(--portal-cyan); }
+.portal-resources [role="tabpanel"] { flex: 1; min-height: 0; overflow: auto; padding: 14px; }
+.portal-resource-item { display: block; margin-bottom: 10px; padding: 12px; border: 1px solid #ffffff15; border-radius: 10px; background: #ffffff03; color: #d6e1f7 !important; font-size: 12px; text-decoration: none; overflow-wrap: anywhere; }
+.portal-resource-item > span { display: block; }
+.portal-resource-item small { display: block; margin-top: 5px; color: #8f9fbc; font-size: 10px; }
+.portal-resources-note { margin: 0; padding: 12px 19px; border-top: 1px solid var(--portal-line); color: #778aaa; font-size: 10px; }
+.portal-empty { padding: 26px 15px; color: #94a6c5; font-size: 13px; line-height: 1.8; text-align: center; }
+.portal-empty strong { display: block; margin-bottom: 8px; color: #c9d6ef; font-weight: 500; }
+.portal-settings { position: absolute; z-index: 3; top: 75px; left: 16px; width: min(340px, calc(100% - 32px)); padding: 21px; border: 1px solid #b6c5ed30; border-radius: 16px; background: #17233cee; box-shadow: 0 20px 50px #0006; backdrop-filter: blur(20px); }
+.portal-settings > div { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.portal-settings h2 { font-size: 20px; font-weight: 500; }
+.portal-settings > p { margin-block: 13px 20px; color: #a1b1cd; font-size: 12px; line-height: 1.7; }
+.portal-settings form { display: grid; gap: 9px; }
+.portal-settings form > label:not(:first-child) { margin-top: 9px; }
+.portal-settings .portal-button { margin-top: 12px; }
+.portal-root .portal-settings input, .portal-root .portal-settings select { font-size: 14px; }
+.portal-bottom-note { display: flex; align-items: center; justify-content: center; gap: 7px; max-width: 1380px; margin: 15px auto 0; color: #7185a7; font-size: 11px; text-align: center; }
+.portal-bottom-note .portal-icon { width: 12px; height: 12px; }
+.portal-noscript { max-width: 600px; margin: 60px auto; padding: 30px; border-radius: 18px; }
+.portal-noscript h2 { font-size: 26px; }
+.portal-noscript p { margin-top: 15px; }
+@keyframes portal-spin { to { transform: rotate(360deg); } }
+@keyframes portal-appear { from { opacity: .2; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes portal-message-in { from { opacity: .5; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 1150px) {
+  .portal-root[data-role="owner"][data-resources-open="true"] .portal-workspace { grid-template-columns: 270px minmax(0, 1fr); }
+  .portal-root[data-role="owner"] .portal-resources { position: absolute; z-index: 2; top: 0; right: 0; bottom: 0; width: 290px; box-shadow: -20px 0 50px #0004; }
+}
+@media (max-width: 900px) {
+  .portal-entry { grid-template-columns: minmax(0, 1fr) minmax(320px, .95fr); gap: 32px; margin-top: 45px; }
+  .portal-auth-card { padding: 25px; }
+  .portal-intro h1 { font-size: 43px; }
+  .portal-intro-lead { font-size: 16px; }
+  .portal-root[data-role="owner"] .portal-workspace, .portal-root[data-role="owner"][data-resources-open="true"] .portal-workspace { grid-template-columns: minmax(0, 1fr); }
+  .portal-root[data-role="owner"] .portal-chat { display: none; }
+  .portal-root[data-role="owner"][data-mobile-thread="true"] .portal-chat { display: flex; }
+  .portal-root[data-role="owner"][data-mobile-thread="true"] .portal-sidebar { display: none; }
+  .portal-root[data-role="owner"] .portal-mobile-back:not([hidden]) { display: inline-grid; }
+  .portal-workspace { min-height: 600px; }
+}
+@media (min-width: 901px) { .portal-mobile-back { display: none !important; } }
+@media (max-width: 720px) {
+  .portal-root { padding-inline: 19px; }
+  .portal-topbar { min-height: 78px; gap: 13px; }
+  .portal-home { gap: 9px; font-size: 19px; }
+  .portal-home-light { font-size: 13px; }
+  .portal-topbar > .portal-quiet-link { max-width: 90px; font-size: 12px; text-align: right; }
+  .portal-entry { grid-template-columns: minmax(0, 1fr); gap: 34px; margin-top: 38px; margin-bottom: 35px; }
+  .portal-intro h1 { max-width: 16ch; font-size: clamp(37px, 8vw, 50px); }
+  .portal-intro h1 br { display: none; }
+  .portal-eyebrow { margin-bottom: 19px; font-size: 12px; }
+  .portal-intro-lead { margin-top: 20px; max-width: 46ch; }
+  .portal-person { margin-top: 26px; }
+  .portal-auth-card { padding: 25px 23px; border-radius: 19px; }
+  .portal-root[data-resources-open="true"] .portal-workspace { grid-template-columns: minmax(0, 1fr); }
+  .portal-resources { position: absolute; z-index: 2; top: 0; right: 0; bottom: 0; width: min(320px, 94%); box-shadow: -20px 0 50px #0004; }
+  .portal-workspace { height: calc(100dvh - 110px); min-height: 560px; margin-top: 16px; border-radius: 15px; }
+  .portal-root[data-authenticated="true"] { padding-inline: 10px; padding-bottom: 10px; }
+  .portal-root[data-authenticated="true"] .portal-topbar { min-height: 70px; padding-inline: 9px; }
+  .portal-chat-header { min-height: 75px; gap: 9px; padding: 13px; }
+  .portal-chat-person h2 { font-size: 15px; }
+  .portal-chat-person p { font-size: 10px; }
+  .portal-chat-actions { gap: 0; }
+  .portal-chat-actions .portal-text-button { display: inline-flex; min-width: 44px; min-height: 44px; padding-inline: 6px; font-size: 13px; }
+  .portal-chat-actions .portal-icon-button { width: 33px; }
+  .portal-chat-notice { padding: 9px 16px; font-size: 10px; }
+  .portal-timeline { padding: 19px 15px; }
+  .portal-message-bubble { max-width: 93%; padding: 11px 13px; }
+  .portal-message-body { font-size: 14px; }
+  .portal-composer { margin: 10px; padding: 12px; border-radius: 12px; }
+  .portal-composer-toolbar { gap: 8px; }
+  .portal-composer-toolbar > div { gap: 7px; }
+  .portal-file-limit, .portal-composer-hint { display: none; }
+  .portal-attachment-button { font-size: 11px; }
+  .portal-send { padding-inline: 11px; font-size: 11px; }
+  .portal-bottom-note { display: none; }
+  .portal-live-status { padding-inline: 15px; }
+}
+@media (max-width: 360px) {
+  .portal-root { padding-inline: 15px; }
+  .portal-home-light { display: none; }
+  .portal-auth-card { padding-inline: 19px; }
+  .portal-auth-form > h2 { font-size: 24px; }
+  .portal-root .portal-code-input { letter-spacing: .25em; }
+  .portal-chat-avatar, .portal-chat-avatar img { width: 35px; height: 35px; }
+  .portal-chat-header { gap: 7px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .portal-root *, .portal-root *::before, .portal-root *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+.portal-field > label, .portal-settings label, .portal-verification-note { font-size: 14px; }
+.portal-auth-form > p:first-of-type, .portal-intro-lead { font-size: 16px; }
+.portal-message-body, .portal-root .portal-composer > textarea { font-size: 16px; }
+.portal-conversation-line strong, .portal-conversation-snippet > span:first-child { font-size: 14px; }
+.portal-conversation-line time, .portal-message time { font-size: 12px; }
+.portal-message-attachment, .portal-resource-item, .portal-live-status { font-size: 14px; }
+.portal-chat-notice, .portal-file-limit, .portal-resources-note { font-size: 12px; }
+.portal-icon-button { width: 44px; height: 44px; }
+.portal-send, .portal-attachment-button { min-height: 44px; font-size: 14px; }
+.portal-image-preview { min-height: 36px; font-size: 13px; margin-top: 4px; }
+.portal-file-wrapper { min-width: 0; }
+.portal-image-dialog { width: min(850px, calc(100vw - 32px)); max-height: calc(100dvh - 40px); padding: 22px; border: 1px solid #ffffff30; border-radius: 18px; background: #111c30; color: #edf2ff; box-shadow: 0 20px 70px #0009; }
+.portal-image-dialog::backdrop { background: #060b16cf; backdrop-filter: blur(8px); }
+.portal-image-dialog h2 { font-size: 18px; margin-bottom: 18px; overflow-wrap: anywhere; }
+.portal-image-dialog img { max-width: 100%; max-height: 65dvh; object-fit: contain; margin-inline: auto; }
+.portal-image-dialog > button { display: flex; margin: 20px auto 0; }
+@media (max-width: 720px) {
+  .portal-entry { margin-top: 25px; gap: 25px; }
+  .portal-intro h1 { max-width: 18ch; font-size: clamp(34px, 8.5vw, 46px); }
+  .portal-eyebrow { margin-bottom: 13px; font-size: 13px; }
+  .portal-intro-lead { margin-top: 15px; }
+  .portal-space-preview { margin-top: 19px; border: 0; border-radius: 0; background: none; box-shadow: none; overflow: visible; }
+  .portal-space-preview .portal-person { padding: 0; border: 0; }
+  .portal-space-preview .portal-person img { width: 42px; height: 42px; }
+  .portal-space-preview .portal-person > div > span { display: none; }
+  .portal-space-scene, .portal-space-tags, .portal-person-lock { display: none; }
+  .portal-auth-card.portal-glass { padding: 25px 23px; border-radius: 20px; }
+  .portal-auth-card .portal-auth-form > h2 { font-size: 27px; }
+  .portal-auth-card .portal-auth-heading { margin-bottom: 18px; }
+  .portal-chat-actions .portal-icon-button { width: 38px; }
+  .portal-chat-person p { font-size: 12px; }
+  .portal-attachment-button { font-size: 13px; }
+  .portal-send { font-size: 13px; }
+}
+
+/* The signed-in portal is an application canvas, independent of the entry. */
+.portal-workspace-nav, .portal-client-home, .portal-sidebar-mobile-home { display: none; }
+.portal-root[data-authenticated="true"] {
+  --portal-text: #1d2c44; --portal-muted: #617087; --portal-line: #e0e6ef;
+  --portal-cyan: #3459cc; --portal-violet: #4761cb;
+  height: 100dvh; min-height: 0; padding: 0; overflow: hidden;
+  background: #f4f7fb; color: #1d2c44; color-scheme: light;
+}
+.portal-root[data-authenticated="true"] > .portal-topbar,
+.portal-root[data-authenticated="true"] > .portal-ambient,
+.portal-root[data-authenticated="true"] > .portal-bottom-note { display: none !important; }
+.portal-root[data-authenticated="true"] .portal-workspace {
+  grid-template-columns: 72px minmax(0, 1fr); width: 100%; height: 100dvh; min-height: 0;
+  margin: 0; border: 0; border-radius: 0; background: #f4f7fb; box-shadow: none;
+  backdrop-filter: none; animation: none;
+}
+.portal-root[data-authenticated="true"][data-role="owner"] .portal-workspace { grid-template-columns: 72px 320px minmax(0, 1fr); }
+.portal-root[data-authenticated="true"][data-resources-open="true"] .portal-workspace { grid-template-columns: 72px minmax(0, 1fr) 300px; }
+.portal-root[data-authenticated="true"][data-role="owner"][data-resources-open="true"] .portal-workspace { grid-template-columns: 72px 320px minmax(0, 1fr) 300px; }
+.portal-root[data-authenticated="true"] .portal-workspace-nav { display: flex; flex-direction: column; align-items: center; gap: 26px; padding: 23px 12px; border-right: 1px solid #dfe5f0; background: #edf1f8; }
+.portal-workspace-brand { position: relative; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 13px; background: #253f9d; color: #fff !important; text-decoration: none; font-family: 'Space Grotesk', sans-serif; font-size: 23px; font-weight: 600; box-shadow: 0 5px 13px #2b44971c; }
+.portal-workspace-brand > span { position: absolute; right: 7px; top: 8px; width: 5px; height: 5px; border-radius: 50%; background: #a5e1d0; }
+.portal-workspace-current, .portal-workspace-home { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; }
+.portal-workspace-current { border: 1px solid #d3dcf5; background: #dfe7fb; color: #3459cc; }
+.portal-nav-spacer { flex: 1; }
+.portal-workspace-home { color: #64728c !important; transition: color 160ms, background 160ms; }
+.portal-workspace-home:hover { color: #3459cc !important; background: #e1e7f2; }
+.portal-root[data-authenticated="true"] .portal-sidebar { border-right: 1px solid #dfe5ef; background: #fff; }
+.portal-root[data-authenticated="true"] .portal-sidebar-heading { align-items: flex-start; padding: 27px 23px 21px; }
+.portal-root[data-authenticated="true"] .portal-sidebar-heading .portal-small-label { color: #65738a; font-size: 12px; }
+.portal-root[data-authenticated="true"] .portal-sidebar-heading h2 { margin-top: 3px; font-size: 25px; font-weight: 600; color: #1c2a43; }
+.portal-owner-status { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; color: #66758b; font-size: 12px; }
+.portal-owner-status::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #9ba7b7; }
+.portal-owner-status[data-status="available"] { color: #23725e; }
+.portal-owner-status[data-status="available"]::before { background: #36a482; }
+.portal-owner-status[data-status="busy"] { color: #92601d; }
+.portal-owner-status[data-status="busy"]::before { background: #bf8938; }
+.portal-root[data-authenticated="true"] .portal-icon-button { color: #61718b; border-radius: 10px; }
+.portal-root[data-authenticated="true"] .portal-icon-button:hover { background: #eaf0fa; border-color: #dce4f2; color: #2e50bb; }
+.portal-root[data-authenticated="true"] .portal-search { margin: 0 19px 20px; }
+.portal-root[data-authenticated="true"] .portal-search > .portal-icon { color: #8b98ad; }
+.portal-root[data-authenticated="true"] .portal-search input { min-height: 44px; border: 1px solid #e2e7ef; background: #f7f9fc !important; color: #23344e; font-size: 14px !important; }
+.portal-root[data-authenticated="true"] .portal-search input::placeholder { color: #65738a; font-size: 13px !important; }
+.portal-root[data-authenticated="true"] .portal-inbox-filters { padding: 0 23px 0; border-color: #e5eaf2; gap: 24px; }
+.portal-root[data-authenticated="true"] .portal-inbox-filters > button { min-height: 43px; padding-bottom: 11px; color: #65738a; font-size: 14px; }
+.portal-root[data-authenticated="true"] .portal-inbox-filters > button[aria-pressed="true"] { color: #3459cc; border-color: #3459cc; }
+.portal-root[data-authenticated="true"] .portal-inbox-filters button > span:not(:empty) { background: #eaf0ff; color: #3459cc; font-size: 12px; }
+.portal-root[data-authenticated="true"] .portal-conversations { padding: 12px; }
+.portal-root[data-authenticated="true"] .portal-conversation { padding: 15px 12px; border-radius: 12px; }
+.portal-root[data-authenticated="true"] .portal-conversation:hover { background: #f5f7fc; }
+.portal-root[data-authenticated="true"] .portal-conversation[aria-pressed="true"] { background: #edf2ff; border-color: #d9e2fa; box-shadow: inset 3px 0 #5671d3; }
+.portal-root[data-authenticated="true"] .portal-avatar-initial { border-color: #d7e2f4; background: #e8effa; color: #3f5b86; font-size: 14px; border-radius: 12px; }
+.portal-root[data-authenticated="true"] .portal-conversation-line strong { color: #26354e; font-weight: 600; }
+.portal-root[data-authenticated="true"] .portal-conversation-line time,
+.portal-root[data-authenticated="true"] .portal-message time { color: #66758b; font-size: 12px; }
+.portal-root[data-authenticated="true"] .portal-conversation-snippet > span:first-child { color: #63728a; font-size: 13px; }
+.portal-root[data-authenticated="true"] .portal-unread { width: 20px; height: 20px; background: #3a5ccc; color: #fff; font-size: 11px; }
+.portal-root[data-authenticated="true"] .portal-sidebar-footer { padding: 18px; background: #fafbfd; border-color: #e5eaf2; }
+.portal-root[data-authenticated="true"] .portal-self-label { color: #67758b; font-size: 12px; }
+.portal-root[data-authenticated="true"] .portal-self-label > span { color: #596c87; font-size: 12px; }
+.portal-root[data-authenticated="true"] .portal-sidebar-footer .portal-text-button { font-size: 13px; color: #50668b; }
+.portal-root[data-authenticated="true"] .portal-chat { background: #f4f7fb; }
+.portal-root[data-authenticated="true"] .portal-chat-header { min-height: 88px; padding: 16px 30px; background: #ffffffef; border-color: #e0e6f0; }
+.portal-root[data-authenticated="true"] .portal-chat-avatar img { border: 2px solid #eef2f8; }
+.portal-root[data-authenticated="true"] .portal-chat-person h2 { color: #23324c; font-size: 17px; font-weight: 600; }
+.portal-root[data-authenticated="true"] .portal-chat-person p { color: #65738a; font-size: 13px; }
+.portal-root[data-authenticated="true"] .portal-chat-actions .portal-text-button { color: #5f718d; font-size: 13px; }
+.portal-root[data-authenticated="true"] .portal-chat-notice { min-height: 40px; padding: 9px 30px; border-color: #e6ebf3; background: #f8faff; color: #61728a; font-size: 12px; }
+.portal-root[data-authenticated="true"][data-thread-state="empty"] .portal-chat-notice { display: none; }
+.portal-root[data-authenticated="true"] .portal-timeline { padding: 28px 34px; scrollbar-width: thin; scrollbar-color: #c9d2e2 transparent; }
+.portal-root[data-authenticated="true"] .portal-chat-welcome { max-width: 390px; }
+.portal-root[data-authenticated="true"] .portal-welcome-icon { border-color: #d8e2fa; background: #eaf0ff; color: #5270cd; }
+.portal-root[data-authenticated="true"] .portal-chat-welcome h3 { color: #263956; }
+.portal-root[data-authenticated="true"] .portal-chat-welcome p { color: #75839a; font-size: 16px; }
+.portal-root[data-authenticated="true"] .portal-chat-welcome > span:last-child { color: #65738a; }
+.portal-root[data-authenticated="true"] .portal-message-author { color: #65738a; font-size: 12px; }
+.portal-root[data-authenticated="true"] .portal-message-bubble { border: 1px solid #e3e9f2; border-radius: 4px 17px 17px; background: #fff; color: #2b3d58; box-shadow: 0 3px 10px #283c5f04; padding: 13px 17px; }
+.portal-root[data-authenticated="true"] .portal-message[data-own="true"] .portal-message-bubble { border-color: #385ac8; border-radius: 17px 4px 17px 17px; background: #3b5dce; color: #fff; box-shadow: 0 4px 12px #3558c416; }
+.portal-root[data-authenticated="true"] .portal-message-body a { color: #3156c3; text-decoration-color: #8aa0df; }
+.portal-root[data-authenticated="true"] .portal-message[data-own="true"] .portal-message-body a { color: #fff; text-decoration-color: #ffffff90; }
+.portal-root[data-authenticated="true"] .portal-message-attachment { background: #f6f8fc; border-color: #dce4f1; color: #405a81 !important; }
+.portal-root[data-authenticated="true"] .portal-message-attachment::before { border-color: #8d9fc1; }
+.portal-root[data-authenticated="true"] .portal-message-attachment small { color: #7a8aa3; font-size: 12px; }
+.portal-root[data-authenticated="true"] .portal-message[data-own="true"] .portal-message-attachment { background: #ffffff12; border-color: #ffffff30; color: #fff !important; }
+.portal-root[data-authenticated="true"] .portal-message[data-own="true"] .portal-message-attachment small { color: #dae3ff; }
+.portal-root[data-authenticated="true"] .portal-message[data-own="true"] .portal-image-preview { color: #fff; }
+.portal-root[data-authenticated="true"] .portal-live-status { color: #a45e38; padding-inline: 30px; }
+.portal-root[data-authenticated="true"] .portal-composer { flex-shrink: 0; margin: 0 26px 22px; padding: 15px 17px 10px; border-color: #dce4ef; border-radius: 16px; background: #fff; box-shadow: 0 5px 24px #263f6710; transition: border-color 180ms, box-shadow 180ms; }
+.portal-root[data-authenticated="true"] .portal-composer:focus-within { border-color: #99ade9; box-shadow: 0 0 0 3px #5474d70c, 0 5px 24px #263f6710; }
+.portal-root[data-authenticated="true"] .portal-composer > textarea { color: #263a58; }
+.portal-root[data-authenticated="true"] .portal-composer > textarea::placeholder { color: #6c7c94; }
+.portal-root[data-authenticated="true"] .portal-attachment-button { color: #6a7f9e; font-size: 14px; }
+.portal-root[data-authenticated="true"] .portal-file-limit { color: #68788f; }
+.portal-root[data-authenticated="true"] .portal-send { background: #3b5dce; border-color: #3b5dce; color: #fff; box-shadow: 0 4px 10px #3b5dce1c; border-radius: 10px; }
+.portal-root[data-authenticated="true"] .portal-send:not(:disabled):hover { background: #2f50be; box-shadow: 0 5px 14px #3b5dce30; }
+.portal-root[data-authenticated="true"] .portal-composer-hint { color: #68778d; font-size: 12px; }
+.portal-root[data-authenticated="true"] .portal-pending-file { border-color: #d7e2f4; background: #edf3ff; color: #48618d; font-size: 12px; }
+.portal-root[data-authenticated="true"] .portal-pending-file button { color: #627b9e; width: 30px; height: 30px; }
+.portal-root[data-authenticated="true"] .portal-resources { position: static; width: auto; border-color: #e0e6ef; background: #fff; box-shadow: none; }
+.portal-root[data-authenticated="true"] .portal-resources-header { padding: 20px; border-bottom: 1px solid #eef2f7; }
+.portal-root[data-authenticated="true"] .portal-resources-header h2 { font-size: 18px; font-weight: 600; color: #30435e; }
+.portal-root[data-authenticated="true"] .portal-resource-tabs { border-color: #e5eaf2; padding-top: 8px; }
+.portal-root[data-authenticated="true"] .portal-resource-tabs button { color: #617087; font-size: 14px; min-height: 44px; }
+.portal-root[data-authenticated="true"] .portal-resource-tabs button[aria-selected="true"] { color: #3459cc; border-color: #3459cc; }
+.portal-root[data-authenticated="true"] .portal-resource-item { border-color: #e3e9f2; background: #f8faff; color: #4f678a !important; }
+.portal-root[data-authenticated="true"] .portal-resource-item small { color: #65768f; font-size: 12px; }
+.portal-root[data-authenticated="true"] .portal-resources-note { color: #68788f; border-color: #e7ecf4; font-size: 12px; }
+.portal-root[data-authenticated="true"] .portal-empty { color: #65738a; font-size: 14px; }
+.portal-root[data-authenticated="true"] .portal-empty strong { color: #556987; font-weight: 500; }
+.portal-root[data-authenticated="true"] .portal-settings { max-height: calc(100dvh - 95px); overflow-y: auto; border-color: #dbe3ef; background: #fff; color: #344863; box-shadow: 0 20px 65px #263e6538; }
+.portal-root[data-authenticated="true"] .portal-settings h2 { color: #203652; }
+.portal-root[data-authenticated="true"] .portal-settings > p { color: #65758b; }
+.portal-root[data-authenticated="true"] .portal-settings label { color: #4f6482; }
+.portal-root[data-authenticated="true"] .portal-settings input,
+.portal-root[data-authenticated="true"] .portal-settings select { background: #f8faff; border-color: #d3deed; color: #334d70; }
+.portal-root[data-authenticated="true"] .portal-settings input::placeholder { color: #6c7c94; }
+.portal-root[data-authenticated="true"] .portal-settings .portal-button-primary { background: #3b5dce; color: #fff; border-color: #3b5dce; }
+.portal-root[data-authenticated="true"] .portal-settings .portal-form-error { color: #5e7699; }
+.portal-inbox-idle { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100%; margin: auto; max-width: 470px; padding: 35px 10px; text-align: center; }
+.portal-idle-art { position: relative; width: 240px; height: 160px; margin-bottom: 32px; }
+.portal-idle-orbit { position: absolute; inset: -4px 37px 0; border: 1px solid #dce5f6; border-radius: 50%; background: radial-gradient(circle, #e4ebfd, #f4f7fb00 72%); }
+.portal-idle-orbit::after { content: ''; position: absolute; inset: 16px; border: 1px dashed #d5e1f5; border-radius: 50%; }
+.portal-idle-card { position: absolute; display: flex; align-items: center; gap: 13px; top: 44px; left: 11px; right: 11px; padding: 21px; border: 1px solid #d3dff5; border-radius: 18px; background: #fff; box-shadow: 0 15px 30px #6781b719; transform: rotate(-7deg); }
+.portal-idle-card > span { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; background: #e6edff; color: #6d87d1; }
+.portal-idle-card > div { flex: 1; }
+.portal-idle-card i { display: block; height: 6px; margin-block: 8px; border-radius: 4px; background: #dce5f4; }
+.portal-idle-card i:last-child { width: 68%; background: #eaf0f8; }
+.portal-idle-file, .portal-idle-check { position: absolute; display: grid; place-items: center; border: 1px solid #d7e5f3; box-shadow: 0 8px 18px #718eb51c; }
+.portal-idle-file { top: 3px; right: 14px; width: 45px; height: 49px; border-radius: 12px; background: #e9f3f7; color: #78a1b5; transform: rotate(12deg); }
+.portal-idle-check { bottom: 3px; left: 31px; width: 35px; height: 35px; border-radius: 50%; background: #e3f3ec; color: #69a88f; }
+.portal-idle-kicker { font-size: 12px; color: #65768f; letter-spacing: .1em; text-transform: uppercase; }
+.portal-inbox-idle h2 { margin-top: 12px; color: #344a6a; font-size: clamp(27px, 2.5vw, 34px); line-height: 1.2; letter-spacing: -.045em; font-weight: 500; }
+.portal-inbox-idle > p { max-width: 355px; margin-top: 16px; font-size: 16px; line-height: 1.75; color: #617087; }
+.portal-idle-privacy { display: flex; align-items: center; gap: 6px; margin-top: 30px; color: #68778d; font-size: 12px; }
+.portal-idle-privacy .portal-icon { width: 14px; height: 14px; }
+@media (max-height: 500px) {
+  .portal-root[data-authenticated="true"] .portal-settings { top: 16px; max-height: calc(100dvh - 32px); }
+}
+@media (max-width: 1250px) and (min-width: 901px) {
+  .portal-root[data-authenticated="true"][data-role="owner"] .portal-workspace,
+  .portal-root[data-authenticated="true"][data-role="owner"][data-resources-open="true"] .portal-workspace { grid-template-columns: 64px 290px minmax(0, 1fr); }
+  .portal-root[data-authenticated="true"][data-role="owner"] .portal-resources { position: absolute; inset: 0 0 0 auto; width: 300px; z-index: 3; box-shadow: -20px 0 55px #2d476523; }
+}
+@media (max-width: 900px) {
+  .portal-root[data-authenticated="true"] .portal-workspace,
+  .portal-root[data-authenticated="true"][data-role="owner"] .portal-workspace,
+  .portal-root[data-authenticated="true"][data-resources-open="true"] .portal-workspace,
+  .portal-root[data-authenticated="true"][data-role="owner"][data-resources-open="true"] .portal-workspace { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .portal-root[data-authenticated="true"] .portal-workspace-nav { display: none; }
+  .portal-root[data-authenticated="true"] .portal-sidebar-mobile-home { display: inline-block; margin-bottom: 20px; color: #7186a6; font-size: 13px; text-decoration: none; }
+  .portal-root[data-authenticated="true"] .portal-sidebar-heading .portal-small-label { display: block; }
+  .portal-root[data-authenticated="true"][data-role="client"] .portal-client-home { display: inline-grid; }
+  .portal-root[data-authenticated="true"] .portal-resources { position: absolute; inset: 0 0 0 auto; width: min(340px, 94%); z-index: 3; box-shadow: -20px 0 70px #2d476530; }
+  .portal-root[data-authenticated="true"] .portal-chat-header { min-height: 76px; padding: 12px 15px; gap: 10px; }
+  .portal-root[data-authenticated="true"] .portal-chat-notice { padding: 9px 20px; }
+  .portal-root[data-authenticated="true"] .portal-timeline { padding: 23px 20px; }
+  .portal-root[data-authenticated="true"] .portal-composer { margin: 0 14px max(14px, env(safe-area-inset-bottom)); padding: 13px; }
+  .portal-root[data-authenticated="true"] .portal-message-bubble { max-width: 91%; }
+  .portal-root[data-authenticated="true"] .portal-chat-actions { gap: 0; }
+  .portal-root[data-authenticated="true"] .portal-chat-actions .portal-text-button { font-size: 12px; margin: 0; padding-inline: 5px; }
+  .portal-root[data-authenticated="true"] .portal-chat-person h2 { font-size: 15px; }
+  .portal-root[data-authenticated="true"] .portal-chat-person p { font-size: 12px; }
+  .portal-root[data-authenticated="true"] .portal-inbox-idle { padding-block: 25px; }
+}
+
+.portal-entry-actions { display: flex; align-items: center; gap: 20px; }
+.portal-owner-mobile-theme { display: none !important; }
+.portal-root[data-authenticated="true"][data-role="client"] .portal-workspace { grid-template-columns: minmax(0, 1fr); }
+.portal-root[data-authenticated="true"][data-role="client"][data-resources-open="true"] .portal-workspace { grid-template-columns: minmax(0, 1fr) 300px; }
+.portal-root[data-authenticated="true"][data-role="client"] .portal-workspace-nav,
+.portal-root[data-authenticated="true"][data-role="client"] .portal-sidebar { display: none !important; }
+.portal-root[data-authenticated="true"][data-role="client"] .portal-client-home { display: inline-grid; }
+.portal-root[data-authenticated="true"][data-role="client"] .portal-chat-avatar {
+  --presence-ring: #8292a8; display: grid; place-items: center; width: 51px; height: 51px;
+  border: 2px solid var(--presence-ring); border-radius: 50%; padding: 3px; flex: none;
+  transition: border-color 200ms, box-shadow 200ms;
+}
+.portal-root[data-authenticated="true"][data-role="client"] .portal-chat-avatar img { width: 39px; height: 39px; border: 0; border-radius: 50%; }
+.portal-root[data-authenticated="true"][data-role="client"][data-availability="available"] .portal-chat-avatar { --presence-ring: #27a584; box-shadow: 0 0 0 4px #27a58413; }
+.portal-root[data-authenticated="true"][data-role="client"][data-availability="busy"] .portal-chat-avatar { --presence-ring: #bc842c; }
+.portal-root[data-authenticated="true"][data-role="client"][data-availability="away"] .portal-chat-avatar { --presence-ring: #8b98ac; }
+.portal-root[data-authenticated="true"][data-role="client"][data-availability="available"] .portal-chat-person p { color: #24775f; }
+.portal-root[data-authenticated="true"][data-role="client"][data-availability="busy"] .portal-chat-person p { color: #946420; }
+@media (min-width: 901px) {
+  .portal-root[data-authenticated="true"][data-role="owner"] .portal-chat-theme { display: none; }
+}
+@media (max-width: 900px) {
+  .portal-owner-mobile-theme { display: inline-grid !important; margin-left: auto; }
+  .portal-root[data-authenticated="true"][data-role="client"][data-resources-open="true"] .portal-workspace { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 480px) {
+  .portal-entry-actions { gap: 10px; }
+  .portal-entry-actions > .portal-quiet-link { display: none; }
+  .portal-root[data-authenticated="true"][data-role="client"] .portal-chat-header { padding: 12px 10px; gap: 8px; }
+  .portal-root[data-authenticated="true"][data-role="client"] .portal-chat-actions > button,
+  .portal-root[data-authenticated="true"][data-role="client"] .portal-client-home { width: 34px; height: 44px; min-width: 34px; }
+  .portal-root[data-authenticated="true"][data-role="client"] .portal-chat-avatar { width: 46px; height: 46px; }
+  .portal-root[data-authenticated="true"][data-role="client"] .portal-chat-avatar img { width: 34px; height: 34px; }
+}

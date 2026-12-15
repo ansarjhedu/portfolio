@@ -4,8 +4,15 @@ import { watch, existsSync } from 'node:fs';
 import { resolve, dirname, join, extname, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawn } from 'node:child_process';
+import { createContactHandler } from '../server/contact-handler.mjs';
+import { closeContactDatabase } from '../server/contact-store.mjs';
+import { createPortalHandler } from '../server/portal-handler.mjs';
+import { closePortalDatabase } from '../server/portal-store.mjs';
+import { closeNotificationDatabase } from '../server/notification-outbox.mjs';
+import { createHash } from 'node:crypto';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+if (existsSync(join(root, '.env'))) process.loadEnvFile(join(root, '.env'));
 const output = join(root, 'dist');
 const preview = process.argv.includes('--preview');
 const portFlag = process.argv.indexOf('--port');
@@ -31,10 +38,24 @@ async function build() {
 if (!preview || !existsSync(join(output, 'index.html'))) {
   if (!await build()) process.exit(1);
 }
-const contentTypes = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.avif': 'image/avif', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.xml': 'application/xml', '.txt': 'text/plain; charset=utf-8', '.pdf': 'application/pdf' };
+const contentTypes = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.avif': 'image/avif', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.xml': 'application/xml', '.txt': 'text/plain; charset=utf-8', '.pdf': 'application/pdf' };
+const contactHandler = createContactHandler();
+const portalHandler = createPortalHandler();
 const server = http.createServer(async (request, response) => {
   try {
     const pathname = decodeURIComponent(new URL(request.url, 'http://localhost').pathname);
+    if (pathname === '/api/portal' || pathname.startsWith('/api/portal/')) {
+      await portalHandler(request, response);
+      return;
+    }
+    if (pathname === '/api/contact' || pathname === '/api/contact/') {
+      await contactHandler(request, response);
+      return;
+    }
+    if (pathname === '/api' || pathname.startsWith('/api/')) {
+      response.writeHead(404, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' }).end(JSON.stringify({ ok: false, message: 'Endpoint not found.' }));
+      return;
+    }
     if (!preview && pathname === '/__events') {
       response.writeHead(200, { 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-cache', Connection: 'keep-alive' });
       response.write(': connected\n\n');
@@ -52,11 +73,22 @@ const server = http.createServer(async (request, response) => {
     let body = await readFile(file);
     const type = contentTypes[extname(file)] || 'application/octet-stream';
     if (!preview && type.startsWith('text/html')) body = Buffer.from(body.toString().replace('</body>', '<script>new EventSource("/__events").onmessage=()=>location.reload()</script></body>'));
-    response.writeHead(status, { 'Content-Type': type, 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' });
+    const pageHeaders = {};
+    if (pathname.startsWith('/portal/')) {
+      const inlineHashes = [...body.toString().matchAll(/<script>([\s\S]*?)<\/script>/g)].map(match => `'sha256-${createHash('sha256').update(match[1]).digest('base64')}'`).join(' ');
+      pageHeaders['Content-Security-Policy'] = `default-src 'self'; script-src 'self' ${inlineHashes}; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' blob: data:; connect-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'`;
+      pageHeaders['X-Frame-Options'] = 'DENY';
+      pageHeaders['Referrer-Policy'] = 'same-origin';
+      pageHeaders['Permissions-Policy'] = 'camera=(), microphone=(), geolocation=()';
+      pageHeaders['X-Robots-Tag'] = 'noindex, nofollow';
+    }
+    response.writeHead(status, { 'Content-Type': type, 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff', ...pageHeaders });
     response.end(request.method === 'HEAD' ? undefined : body);
   } catch { response.writeHead(500).end('Unable to serve this page.'); }
 });
-server.listen(port, '127.0.0.1', () => console.log(`Local: http://127.0.0.1:${port}`));
+server.requestTimeout = 30000;
+server.headersTimeout = 10000;
+server.listen(port, '127.0.0.1', () => console.log(`Local: http://127.0.0.1:${server.address().port}`));
 server.on('error', error => { console.error(error.message); process.exit(1); });
 let rebuildTimer;
 const watchers = preview ? [] : ['src', 'public'].map(directory => watch(join(root, directory), { recursive: true }, () => {
@@ -66,7 +98,7 @@ const watchers = preview ? [] : ['src', 'public'].map(directory => watch(join(ro
 function close() {
   watchers.forEach(watcher => watcher.close());
   clients.forEach(client => client.end());
-  server.close(() => process.exit(0));
+  server.close(async () => { await Promise.allSettled([closeContactDatabase(), closePortalDatabase(), closeNotificationDatabase()]); process.exit(0); });
 }
 process.on('SIGINT', close);
 process.on('SIGTERM', close);

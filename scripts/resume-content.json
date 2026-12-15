@@ -1,0 +1,363 @@
+{
+  "person": {
+    "name": "Muhammad Ansar",
+    "location": "Pakistan",
+    "email": "ansarjhedu@gmail.com",
+    "phone": "+92 329 3535553",
+    "phoneUrl": "tel:+923293535553",
+    "github": "https://github.com/ansarjhedu",
+    "linkedin": "https://www.linkedin.com/in/ansar-jhedu/",
+    "degree": "Bachelor's degree in Information Technology",
+    "university": "University of Education, Lahore",
+    "educationDates": "2023 - 2027 | In progress; expected completion April or May 2027"
+  },
+  "experience": [
+    {
+      "company": "Encoders Studio",
+      "location": "Lahore, Pakistan | On-site",
+      "roles": [
+        {
+          "title": "Associate Web Developer",
+          "dates": "March 1, 2026 - Present",
+          "bullets": [
+            "Develop WordPress and Shopify websites, custom templates, storefront features, and CMS publishing workflows.",
+            "Build product options and content layouts around each store's catalog and editing requirements."
+          ]
+        },
+        {
+          "title": "Web Development Intern",
+          "dates": "December 1, 2025 - March 1, 2026",
+          "bullets": [
+            "Built and updated website pages, storefront sections, and CMS content.",
+            "Assisted with theme templates, navigation, responsive styling, and desktop and mobile layout checks."
+          ]
+        }
+      ]
+    },
+    {
+      "company": "Local client",
+      "location": "Lahore, Pakistan",
+      "roles": [
+        {
+          "title": "Freelance Web Developer",
+          "dates": "January - February 2025",
+          "bullets": [
+            "Developed PetFood, a MERN storefront with a product catalog, cart, customer orders, and seller tools for managing products and orders."
+          ]
+        }
+      ]
+    }
+  ],
+  "documents": [
+    {
+      "id": "cms",
+      "filename": "muhammad-ansar-cms-developer-resume.pdf",
+      "title": "CMS Developer",
+      "summary": "CMS developer working with WordPress and Shopify at Encoders Studio. Build website pages, theme templates, and storefront features, with attention to how editors maintain content and customers configure products. Also have a foundation in MERN development and experience delivering a client storefront.",
+      "skills": [
+        [
+          "CMS",
+          "WordPress, Shopify, theme customization, reusable page templates"
+        ],
+        [
+          "Commerce",
+          "Page metafields, product variants, collection templates, cart and order preferences"
+        ],
+        [
+          "Web",
+          "JavaScript, React, Node.js, Express, MongoDB, responsive interfaces"
+        ]
+      ],
+      "projectHeading": "Selected client work",
+      "projectNote": "WordPress and Shopify contributions at Encoders Studio.",
+      "projects": [
+        {
+          "title": "WordPress websites",
+          "body": "Contributed development for Saoirse Consulting and Coaching, Rustic Wood Floor Supply, Frank, Local Appliance Repair, and Proficient Air, covering professional services, supplier websites, and local businesses."
+        },
+        {
+          "title": "Lily Charmed",
+          "descriptor": "Shopify encyclopedia",
+          "url": "https://lilycharmed.com/pages/encyclopedia",
+          "body": "Built a reusable article template with metafield-based categories, filtered listings, and numeric card ordering. Editors can publish and reposition articles without maintaining duplicate listings or individual menu entries."
+        },
+        {
+          "title": "Project Faster",
+          "descriptor": "Shopify product configuration",
+          "url": "https://projectfaster.ca/",
+          "body": "Built custom collection and product templates with variant-specific color and finish controls. Preserved additional customer inputs and selected preferences in cart and order details."
+        }
+      ]
+    },
+    {
+      "id": "shopify",
+      "filename": "muhammad-ansar-shopify-developer-resume.pdf",
+      "title": "Shopify Developer",
+      "summary": "Shopify developer at Encoders Studio, working on theme customization, product templates, and content publishing across 10+ themes. Build storefront features around the store's catalog, with controls that help its team maintain product options and editorial pages.",
+      "skills": [
+        [
+          "Shopify",
+          "Theme customization, page and collection templates, page metafields"
+        ],
+        [
+          "Product options",
+          "Variant and finish controls, conditional inputs, cart and order preferences"
+        ],
+        [
+          "Web",
+          "JavaScript, React, responsive interfaces; WordPress, Node.js, Express, MongoDB"
+        ]
+      ],
+      "projectHeading": "Selected Shopify work",
+      "projectNote": "Storefront contributions at Encoders Studio.",
+      "projects": [
+        {
+          "title": "Lily Charmed",
+          "descriptor": "Metafield publishing workflow",
+          "url": "https://lilycharmed.com/pages/encyclopedia",
+          "body": "Created an encyclopedia article template. Page metafields determine category membership, filter article listings, and set card order. New articles enter their category without duplicate pages or manual menu entries."
+        },
+        {
+          "title": "Project Faster",
+          "descriptor": "Product options and order preferences",
+          "url": "https://projectfaster.ca/",
+          "body": "Developed custom collection and product templates. Connected colors and additional customer inputs to selected variants and finishes, and carried preferences into cart and order details for fulfillment."
+        },
+        {
+          "title": "Additional storefront work",
+          "body": "Contributed Shopify development for Four Wheel Freedom, an off-road parts and accessories store, and Smiley Honey, a honey and gift storefront."
+        }
+      ]
+    },
+    {
+      "id": "full-stack",
+      "filename": "muhammad-ansar-full-stack-developer-resume.pdf",
+      "title": "Full Stack Developer",
+      "summary": "Web developer working with React, Node.js, and MongoDB, alongside WordPress and Shopify development at Encoders Studio. Build interfaces, APIs, and data models for SaaS workflows, including permissions, integrations, and the administrative tools needed to operate a product.",
+      "skills": [
+        [
+          "Frontend",
+          "React, Next.js, JavaScript, TypeScript, Tailwind CSS"
+        ],
+        [
+          "Backend and data",
+          "Node.js, Express, NestJS, MongoDB, REST APIs"
+        ],
+        [
+          "Product workflows",
+          "Role-based access, webhooks, CSV imports, server-sent events"
+        ]
+      ],
+      "projectHeading": "Selected development projects",
+      "projects": [
+        {
+          "title": "EchoStream",
+          "descriptor": "Ecommerce review management SaaS",
+          "url": "https://echo-stream.org/",
+          "body": "Built merchant and administration workspaces, an Express API, MongoDB models, and an embeddable review widget. Implemented moderation, review request campaigns, support conversations, and API-enforced staff permissions. Added an installable PWA interface."
+        },
+        {
+          "title": "LeadStride",
+          "descriptor": "B2B CRM",
+          "url": "https://lead-stride.vercel.app/",
+          "body": "Developed CSV imports that preserve company and contact links, validate records, and stream progress. Built Kanban and grid workflows, role-scoped reporting, and deduplicated Calendly booking activity using Next.js, NestJS, and MongoDB."
+        },
+        {
+          "title": "AetherTrace",
+          "descriptor": "Desktop and web workforce platform",
+          "body": "Built attendance, leave, and idle-time reviews with Go, Next.js, role-scoped access, and transactional audit records. Connected a desktop agent through an encrypted event queue with batch delivery, acknowledgments, and retries."
+        }
+      ],
+      "compactExperience": true
+    },
+    {
+      "id": "application",
+      "compactExperience": true,
+      "filename": "muhammad-ansar-application-developer-resume.pdf",
+      "title": "Mobile and Desktop Application Developer",
+      "summary": "Application developer with projects in native Android, Windows desktop software, and desktop-to-web synchronization. Work includes fee collection, cash approval, device history, and workforce operations. Also develop WordPress and Shopify websites at Encoders Studio.",
+      "skills": [
+        [
+          "Android",
+          "Kotlin, Jetpack Compose, permissions, biometrics, Firebase, Cloud Firestore"
+        ],
+        [
+          "Desktop",
+          "Python, PySide6, PyInstaller, Rust, Tauri"
+        ],
+        [
+          "Backend and data",
+          "FastAPI, Go, SQLite, PostgreSQL, SQLCipher; React, Next.js, TypeScript"
+        ]
+      ],
+      "projectHeading": "Selected application projects",
+      "projects": [
+        {
+          "title": "PICS Fee Desk",
+          "descriptor": "Windows fee management",
+          "url": "https://github.com/ansarjhedu/Pics-Fee-Manager",
+          "body": "Built principal and clerk workflows for fees, vouchers, and cash handovers. Required exact reconciliation for final drawer approval. Payment decisions, audit events, and queued messages commit together. Connected the clerk to a local-network FastAPI service."
+        },
+        {
+          "title": "AetherTrace",
+          "descriptor": "Desktop and web workforce platform",
+          "body": "Implemented an encrypted local queue for unsynced desktop events, with batch delivery, acknowledgments, and retries. Built role-scoped attendance, leave, and idle-time review workflows, recording decisions and audit events in one transaction."
+        },
+        {
+          "title": "AegisGuard",
+          "descriptor": "Native Android prototype",
+          "url": "https://github.com/ansarjhedu/AegisGuard",
+          "body": "Developed installed-app review, biometric locking, device location, and session history screens. Added local caching and owner-scoped Firestore rules. Packaged a signed debug APK for demonstration and further device testing."
+        }
+      ]
+    }
+  ],
+  "cv": {
+    "filename": "muhammad-ansar-cv.pdf",
+    "title": "Full Stack and CMS Developer",
+    "summary": "Developer with a foundation in MERN applications and WordPress and Shopify development. Work spans storefronts, SaaS workflows, publishing platforms, and mobile and desktop applications. Currently an Associate Web Developer at Encoders Studio, pursuing a bachelor's degree in Information Technology, and open to remote roles and project contracts.",
+    "skills": [
+      [
+        "Web",
+        "JavaScript, TypeScript, React, Next.js, Tailwind CSS"
+      ],
+      [
+        "Backend",
+        "Node.js, Express, NestJS, Go, FastAPI, REST APIs"
+      ],
+      [
+        "Data",
+        "MongoDB, PostgreSQL, SQLite, SQLCipher, Cloud Firestore"
+      ],
+      [
+        "CMS and commerce",
+        "WordPress, Shopify, theme templates, metafields, product options"
+      ],
+      [
+        "Applications",
+        "Kotlin, Jetpack Compose, Python, PySide6, Rust, Tauri, Chrome extensions"
+      ],
+      [
+        "Publishing",
+        "Content models, metadata, canonical URLs, structured data, sitemaps, ad placement"
+      ]
+    ],
+    "shopifyProjects": [
+      {
+        "title": "Lily Charmed",
+        "descriptor": "Metafield-driven encyclopedia",
+        "url": "https://lilycharmed.com/pages/encyclopedia",
+        "body": "Created a reusable encyclopedia template. Page metafields determine category membership, filter article listings, and control card order, so editors can publish without duplicate listings or individual menu entries."
+      },
+      {
+        "title": "Project Faster",
+        "descriptor": "Product configuration",
+        "url": "https://projectfaster.ca/",
+        "body": "Developed custom collection and product templates with variant-specific color and finish controls. Additional customer inputs and selected preferences carry through to cart and order details."
+      },
+      {
+        "title": "Four Wheel Freedom",
+        "descriptor": "Off-road parts and accessories",
+        "url": "https://fourwheelfreedom.com/",
+        "body": "Contributed Shopify development to a storefront with vehicle and product navigation, alongside workshop service information."
+      },
+      {
+        "title": "Smiley Honey",
+        "descriptor": "Honey and gift storefront",
+        "url": "https://www.smileyhoney.com/",
+        "body": "Contributed Shopify development to a store presenting honey, honeycomb, and gift collections, with supporting recipes and guides."
+      }
+    ],
+    "wordpressProjects": [
+      {
+        "title": "Saoirse Consulting and Coaching",
+        "url": "https://saoirseconsultinghealthcare.com/",
+        "body": "Contributed WordPress development to a consulting and coaching website with service pages, professional background, resources, and contact information."
+      },
+      {
+        "title": "Rustic Wood Floor Supply",
+        "url": "https://rusticwoodfloorsupply.com/",
+        "body": "Contributed WordPress development to a flooring supplier website with products, brands, store locations, guides, and quote inquiries."
+      },
+      {
+        "title": "Frank",
+        "url": "https://frankmoney.ca/",
+        "body": "Contributed WordPress development to a Canadian life insurance website with educational guides, life-stage information, and coverage-estimate entry points."
+      },
+      {
+        "title": "Local Appliance Repair",
+        "url": "https://locappliancerepair.com/",
+        "body": "Contributed WordPress development to an appliance repair website with services, brand and location pages, and service request paths."
+      },
+      {
+        "title": "Proficient Air",
+        "url": "https://www.proficientairconditioning.com/",
+        "body": "Contributed WordPress development to an HVAC website covering cooling, heating, maintenance memberships, appointments, and phone contact paths."
+      }
+    ],
+    "majorProjects": [
+      {
+        "title": "EchoStream",
+        "descriptor": "Ecommerce review management SaaS",
+        "url": "https://echo-stream.org/",
+        "stack": "React, Node.js, Express, MongoDB, Tailwind CSS, PWA",
+        "body": "Built merchant and platform administration workspaces, an API, data models, and an embeddable review widget. Implemented moderation, scheduled review requests, store and staff permissions, support workflows, and account administration. Added an installable mobile web interface."
+      },
+      {
+        "title": "LeadStride",
+        "descriptor": "B2B CRM",
+        "url": "https://lead-stride.vercel.app/",
+        "stack": "Next.js, NestJS, MongoDB, TypeScript",
+        "body": "Developed CSV imports that preserve company and contact links, validate records, and stream progress. Built Kanban and grid sales workflows, API pipeline rules, role-scoped reporting, and deduplicated Calendly booking activity."
+      },
+      {
+        "title": "AetherTrace",
+        "descriptor": "Desktop and web workforce platform",
+        "stack": "Go, Rust, Tauri, Next.js, PostgreSQL, SQLCipher",
+        "body": "Developed encrypted local storage for pending desktop events, batch synchronization, acknowledgments, and retries. Built attendance, leave, and idle-time reviews with role-scoped access and transactional audit records."
+      },
+      {
+        "title": "AegisGuard",
+        "descriptor": "Native Android prototype",
+        "url": "https://github.com/ansarjhedu/AegisGuard",
+        "stack": "Kotlin, Jetpack Compose, Firebase, Cloud Firestore",
+        "body": "Built installed-app review, biometric locking, runtime permissions, and per-session location history. Added local caching and owner-scoped Firestore rules. Packaged a signed debug APK for demonstration and device testing."
+      }
+    ],
+    "additionalProjects": [
+      {
+        "title": "PICS Fee Desk",
+        "descriptor": "Fee collection and cash reconciliation",
+        "url": "https://github.com/ansarjhedu/Pics-Fee-Manager",
+        "stack": "Python, PySide6, FastAPI, SQLite, PyInstaller",
+        "body": "Built principal and clerk workflows for student fees, receipts, vouchers, and cash handovers. Final approval requires an independent cash count; ledger changes, audit events, and queued notifications commit together. Prepared separate Windows packaging entry points."
+      },
+      {
+        "title": "LinkScout",
+        "descriptor": "Inventory and SEO review Chrome extension",
+        "stack": "Chrome Manifest V3, React, Node.js, Express, Socket.IO",
+        "body": "Built a side panel and extraction service for collecting and grouping dealership inventory links. Platform adapters normalize results, Socket.IO streams progress, and crawl controls support pause, resume, cancellation, and workbook export."
+      }
+    ],
+    "personalProjects": [
+      {
+        "title": "Pet Safety Hub",
+        "descriptor": "Next.js pet care publishing",
+        "url": "https://pet-authority.vercel.app/",
+        "body": "Built typed guides, interactive tools, generated metadata, canonical links, structured data, and sitemaps. Managed usage quotas for assistant and location APIs."
+      },
+      {
+        "title": "TenantClaim",
+        "descriptor": "Next.js content and tools",
+        "url": "https://tenantclaim.org/",
+        "body": "Developed calculator and publishing templates for state information, court guides, and articles, with shared SEO metadata and clearly labeled advertising placements."
+      },
+      {
+        "title": "Quick Recipes",
+        "descriptor": "Recipe publishing",
+        "url": "https://quickreceipes.online/",
+        "body": "Organized recipes by cooking method and meal type, with category navigation, preparation times, featured dishes, and a meal-planning entry point."
+      }
+    ]
+  }
+}

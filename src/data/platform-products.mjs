@@ -1,0 +1,145 @@
+// Client-facing product explanations. Source coverage and test limits are kept
+// in portfolio-audits/client-clarity; no private repository links are published.
+export const platformProducts = {
+  'echo-stream': {
+    audience: 'Online stores managing product feedback, plus portfolio and blog owners collecting feedback about their website. Store staff and platform operators have separate responsibilities.',
+    value: 'Connect review collection, visibility, presentation, and follow-up in one service. The widget is the part visitors see; the workspaces provide the tools to run it.',
+    reasonToRead: 'See how customer-facing review forms and widgets connect to merchant operations, team access, support, and administration across stores.',
+    problems: [
+      { problem: 'Feedback is difficult to collect consistently', solution: 'Public review forms, individual review requests, and scheduled email campaigns.', benefit: 'Give customers a clear place to leave feedback and keep review-request activity organized.', target: '#review-request-emails' },
+      { problem: 'Publishing reviews takes repeated design work', solution: 'A widget catalog, Design Lab, embed instructions, and a shareable public trust page.', benefit: 'Present feedback on a website using configured layouts and styling rather than rebuilding a review section for each page.', target: '#storefront-review-widgets' },
+      { problem: 'Reviews and team responsibilities become fragmented', solution: 'Store workspaces, product review management, replies, visibility controls, and scoped staff access.', benefit: 'Keep feedback with the relevant store or product and delegate work by responsibility.', target: '#store-team-permissions' },
+      { problem: 'A review platform needs ongoing operations', solution: 'A support desk, store and account lifecycle controls, subscription visibility, and platform staff permissions.', benefit: 'Give the people running the service the tools to support merchants and manage the platform behind the widget.', target: '#platform-admin' },
+    ],
+    journey: [
+      { title: 'Set up the workspace', body: 'Register a store or website and choose the relevant workspace.' },
+      { title: 'Collect feedback', body: 'Share a review form or prepare requests for customers.' },
+      { title: 'Manage and display', body: 'Respond, manage visibility, and configure the widget or public trust page.' },
+      { title: 'Review and follow up', body: 'Use commerce analytics, campaigns, and team support where applicable.' },
+    ],
+    fit: 'A fit for teams that want review collection and display with ongoing management. Embedding requires a website that permits the supplied scripts or component snippets. Product analytics and campaigns belong to commerce workspaces; portfolio and blog workspaces use a simpler experience.',
+    groups: [
+      {
+        title: 'Collect and display customer feedback',
+        items: [
+          'Public review forms linked to the selected store or product.',
+          'Review API support for image attachments and optional signed customer markers.',
+          'Product discovery when a review arrives, with ratings and review summaries.',
+          'Review replies, hide/unhide controls, and bulk visibility actions.',
+          'Widget layouts, visual settings, previews, and embed instructions for HTML, React, and Next.js.',
+          'A separate public trust page for sharing the website’s review showcase.',
+        ],
+        note: 'Public submissions are auto-approved in the audited implementation. The hosted form has no image picker; image attachments are an API capability. A signed customer marker does not independently prove a purchase.',
+      },
+      {
+        title: 'Run stores and website workspaces',
+        items: [
+          'Store onboarding and switching between multiple workspaces.',
+          'Portfolio and blog workspaces with a website-focused Presence hub.',
+          'Commerce store and product analytics.',
+          'Individual review requests and scheduled campaigns with recipient and delivery state.',
+          'A post-purchase review-request API for custom store integrations and thank-you email paths.',
+          'Suppression checks before email delivery.',
+          'Review export as XML and import from XML or JSON.',
+          'Google Place ID setup and retrieval of provider-returned reviews.',
+        ],
+        note: 'Mail delivery needs configured email services. Google retrieval needs an API key and includes only the reviews returned by Google. Review import is capped at 2,000 rows per file and XML export at 5,000 reviews in the audited source.',
+      },
+      {
+        title: 'Operate the service across stores',
+        items: [
+          'Platform overview, owner registration trends, store status, and support activity.',
+          'Store lifecycle controls for suspension, reactivation, soft deletion, and recovery, subject to role.',
+          'Owner account directories and recovery workflows.',
+          'Read-only plan, subscription, renewal, and billing-state oversight.',
+          'Support queues, conversation history, ticket claiming, replies, resolution, and owner notifications.',
+          'Separate platform-team invitations, role presets, permissions, and membership status.',
+          'API and interface permission checks, with session invalidation after access changes.',
+        ],
+        note: 'Billing checkout and webhook paths depend on provider configuration. Subscription visibility does not establish that live payment processing has been tested.',
+      },
+      {
+        title: 'Account access and assistance',
+        items: [
+          'Account access, password recovery, profile management, and notifications.',
+          'Store-team invitations and permissions for the work staff need to perform.',
+          'Gemini-backed help with support-ticket escalation for merchant assistance.',
+          'Provider-backed draft reply assistance for supported review and support workflows.',
+          'Plan-aware campaign drafting, with a labeled template fallback when no AI provider key is configured.',
+          'An installable progressive web app with mobile navigation and standalone display configuration.',
+        ],
+        note: 'AI assistance needs a configured provider key. The web app needs a network connection; offline dashboard operation is not implemented.',
+      },
+    ],
+    verification: 'Coverage combines the audited source snapshot, inspected workspaces, and labeled demonstration screenshots. Live email, Google retrieval, payments, account lifecycle changes, and physical-phone installation have not all been exercised end to end.',
+  },
+  leadstride: {
+    audience: 'B2B sales teams moving from spreadsheets or another CRM, especially teams that need connected customer records, individual ownership, a shared pipeline, and management oversight.',
+    value: 'Keep companies, contacts, opportunities, follow-up work, and reporting connected. Teams can work from the same customer and pipeline context instead of maintaining separate tracking lists.',
+    reasonToRead: 'Explore the work behind a complete CRM: data migration, customer records, daily sales workflows, reporting, staff access, and communication integrations.',
+    problems: [
+      { problem: 'Customer information is scattered across lists', solution: 'Connected company, people, and lead records, assignment, history, and handoff workflows.', benefit: 'Keep an opportunity, its contacts, and its owner in the same working context.', target: '#lead-queue' },
+      { problem: 'Moving existing data becomes manual re-entry', solution: 'CSV upload, column mapping, validation, linked record handling, and preserved custom values.', benefit: 'Make migration part of the application workflow rather than starting with empty forms.', target: '#lead-import' },
+      { problem: 'Deal progress and follow-up are hard to track', solution: 'A filtered lead grid, saved lists, configurable Kanban stages, tasks, and activity scheduling.', benefit: 'Give representatives a shared process and an explicit place to organize the next work.', target: '#lead-pipeline' },
+      { problem: 'Managers need a separate spreadsheet for oversight', solution: 'Personal and organization reporting across the funnel, revenue, sources, activity, and representatives.', benefit: 'Review pipeline condition from the workspace used for daily sales work.', target: '#lead-reporting' },
+      { problem: 'Every teammate has different responsibilities', solution: 'Role, team, data-scope, capability, and pipeline access controls, with individual integration setup.', benefit: 'Separate responsibilities and communication accounts as the team grows.', target: '#lead-team-access' },
+    ],
+    journey: [
+      { title: 'Bring in the records', body: 'Create or import companies, contacts, and leads.' },
+      { title: 'Set ownership and stages', body: 'Assign work and organize opportunities into the relevant pipeline.' },
+      { title: 'Work the opportunity', body: 'Use queues, boards, tasks, and activity history to coordinate follow-up.' },
+      { title: 'Review the pipeline', body: 'Inspect personal or organization reports and adjust the process.' },
+    ],
+    fit: 'A fit for a B2B team that needs customer records, pipeline ownership, and sales operations together. Calls, outgoing mail, and booking synchronization require the relevant provider and server configuration.',
+    groups: [
+      {
+        title: 'Customer records and data migration',
+        items: [
+          'Company, contact, and lead creation, search, filters, assignment, and configurable columns.',
+          'CSV imports with column mapping, validation, company/contact matching, and preserved custom fields.',
+          'Batched import transactions and progress reporting.',
+          'Filtered CSV export.',
+          'Owner/admin duplicate-contact merging with related records relinked.',
+          'Best-effort company website enrichment and address map pinning.',
+        ],
+        note: 'Imports, merges, exports, and enrichment were source-reviewed but not executed in the live audit. Address lookup is currently US-only and can return no map pin. Company CSV export is capped at 5,000 rows.',
+      },
+      {
+        title: 'Pipeline work and follow-up',
+        items: [
+          'Lead grid, saved lists, assignee/status/pipeline filters, and hot-lead views.',
+          'Kanban stages with pipeline value, deal counts, and confidence.',
+          'Bulk lead assignment, transfer, stage/status updates, and hot-lead flags.',
+          'Configurable pipelines, stage order, and default confidence.',
+          'Tasks with due dates, notes, multiple assignees, linked records, and completion workflows.',
+          'Scheduled and completed activities, notes, and email history on the sales timeline.',
+          'Lead, company, and contact handoffs with notes, ownership history, and recipient notifications.',
+        ],
+        note: 'The live workspace was empty. Populated lead details, task completion, handoffs, and stage transitions have not been demonstrated end to end.',
+      },
+      {
+        title: 'Sales oversight and workspace access',
+        items: [
+          'Organization and My Desk views.',
+          'Sales overview for open pipeline, wins, revenue, and stage condition.',
+          'Date- and pipeline-based funnel, revenue, source, activity, and representative reports.',
+          'Team invitations, role and team selection, data visibility, capabilities, and permitted pipelines.',
+          'Custom lead and company fields and personal theme settings.',
+        ],
+        note: 'Owner controls were inspected. An authorization bypass test and a populated reporting reconciliation were not performed.',
+      },
+      {
+        title: 'Communication and provider connections',
+        items: [
+          'Individual RingCentral telephony setup and connection status.',
+          'Gmail or Google Workspace identity setup for outreach.',
+          'Outgoing email activity through the configured mail service.',
+          'Calendly scheduling setup and booking activity synchronization paths.',
+          'Provider health, failed-call reporting, and booking/cancellation history.',
+        ],
+        note: 'The captured providers were disconnected. Email uses configured SMTP with Gmail identity as sender/reply-to; a logged activity does not guarantee delivery. Calendly needs provider credentials and a configured public callback. Live calls, mail delivery, and booking synchronization remain untested.',
+      },
+    ],
+    verification: 'Coverage combines the signed-in interface audit and source review. Screenshots show an empty owner workspace. Record mutations, mail delivery, calls, and booking synchronization have not all been tested against configured live services.',
+  },
+};
