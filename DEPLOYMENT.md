@@ -2,6 +2,25 @@
 
 Publication is deferred. These files prepare the complete Node application; they do not create a hosting account or publish the site.
 
+## Vercel portfolio deployment
+
+The root `vercel.json` prepares a portfolio-only deployment: Framework Preset `Other`, build command `npm run build`, and static output directory `dist`. Vercel serves the generated pages and deploys the root `api/contact.mjs` as a Node.js Function at `/api/contact`. The client portal remains disabled by default; do not set `PORTAL_ENABLED=true` for this portfolio project.
+
+Import `ansarjhedu/portfolio` in Vercel with the repository root as the project root. Connecting the repository in Vercel is a separate dashboard step; this configuration file does not link an account or publish a deployment. Once linked, Vercel can build commits from the selected Git branch.
+
+Set these private Vercel environment variables for the portfolio's contact form:
+
+- `MONGODB_URI` — the production MongoDB connection string.
+- `MONGODB_DB` — database name, normally `portfolio`.
+- `MONGODB_COLLECTION` — inquiry collection name, normally `contact_inquiries`.
+- `CONTACT_ORIGIN` — the exact production HTTPS origin, with no path or trailing slash. Set it for Production; leave it unset for Preview if preview submissions should use Vercel's same-origin check.
+
+The deployment keeps the existing placeholder SEO state until the final site URL is chosen and `site.isPlaceholder` is changed for launch. Then set `SITE_URL` to the public HTTPS origin at build time so the sitemap contains absolute URLs.
+
+The contact function stores submissions in MongoDB. Email alerts use the separate durable notification worker (`npm run worker`), which Vercel does not keep running as a background process. Keep `NOTIFICATIONS_ENABLED` and `PORTAL_EMAIL_NOTIFICATIONS` unset/false on Vercel unless that worker is running on a separate persistent Node host. The portal inbox is intentionally absent from this portfolio deployment, so arrange an owner notification or inbox destination before relying on submissions in production.
+
+The configuration adds standard security headers but does not create the Vercel project, configure MongoDB network access, or supply secrets. Vercel builds the configured output directory for static delivery and supports Node.js functions from the root `api` directory; see [Vercel project configuration](https://vercel.com/docs/project-configuration/vercel-json) and [Vercel build output settings](https://vercel.com/docs/builds/configure-a-build).
+
 ## Processes
 
 | Process | Command | Responsibility |
