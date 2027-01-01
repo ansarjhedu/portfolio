@@ -11,6 +11,11 @@ export const sprite = `<svg width="0" height="0" style="position:absolute" aria-
 <symbol id="dusk" viewBox="0 0 24 24"><path d="M3 18h18M7 21h10M6 14.5a6 6 0 0 1 12 0M12 3v4m-2-1.8L12 7l2-1.8M3.5 9l1.6 1.2M20.5 9l-1.6 1.2"/></symbol>
 <symbol id="night" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.500 10.500zM17 4v3M15.500 5.500h3"/></symbol>
 <symbol id="dawn" viewBox="0 0 24 24"><path d="M3 18h18M7 21h10M6 14.5a6 6 0 0 1 12 0M12 7V3m-2 1.800L12 3l2 1.800M3.500 9l1.600 1.200M20.500 9l-1.600 1.200"/></symbol>
+<symbol id="t-home" viewBox="0 0 24 24"><path d="M4 11.500 12 4.500l8 7V20h-5.500v-5.500h-5V20H4z"/></symbol>
+<symbol id="t-work" viewBox="0 0 24 24"><path d="M4 5h7v6H4zM13.500 5H20v9h-6.500zM4 13.500h7V20H4zM13.500 16.500H20V20h-6.500z"/></symbol>
+<symbol id="t-chat" viewBox="0 0 24 24"><path d="M4 5h16v11.500h-8L7.500 20v-3.500H4zM8 9.300h8M8 12.500h5"/></symbol>
+<symbol id="t-tools" viewBox="0 0 24 24"><path d="m12 3.500 9 4.800-9 4.800-9-4.800zM4 12.300l8 4.200 8-4.200M4 16.300l8 4.200 8-4.200"/></symbol>
+<symbol id="t-me" viewBox="0 0 24 24"><path d="M12 4a4 4 0 1 1 0 8 4 4 0 0 1 0-8zM4.500 20.500c.6-4 3.700-6 7.500-6s6.900 2 7.500 6"/></symbol>
 <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
 <symbol id="back" viewBox="0 0 24 24"><path d="M20 12H4m6-6-6 6 6 6"/></symbol>
 <symbol id="out" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></symbol>

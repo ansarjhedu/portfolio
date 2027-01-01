@@ -181,3 +181,15 @@ main{overflow-x:clip}#home>section,#lib{padding-block:clamp(80px,10vw,150px)}
 .more{display:flex;justify-content:center;margin-top:44px}
 .svcl{display:inline-flex;align-items:center;min-height:44px;color:var(--acc);font-weight:400}
 .sent{display:none}#box.done .sent{display:block;padding:clamp(20px,4vw,50px) 0}#box.done .tosend{display:none}#box.done .ctl{display:none}.consent{margin-top:16px;font-size:16px}#senderr{margin:14px 0 0}
+@media(max-width:860px){
+.hero{padding-top:calc(96px + env(safe-area-inset-top))}.live .cap,.live .cap:nth-of-type(even){left:14px;right:14px;bottom:calc(var(--tab) + 16px)}#c1{bottom:calc(var(--tab) + 18px)}
+#home>section{padding-block:64px}#home>section+section{padding-top:0}#lib{padding-top:calc(92px + env(safe-area-inset-top));padding-bottom:56px}#case{padding:calc(84px + env(safe-area-inset-top)) 0 64px}.crumb{display:none}
+/* home library: swipe through the cards */
+#library #grid{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-20px;padding:4px 20px 8px;scrollbar-width:none}#library #grid::-webkit-scrollbar{display:none}#library #grid a{flex:0 0 82%;scroll-snap-align:center}#library #grid .im{height:230px}
+#flips{scrollbar-width:none}#flips::-webkit-scrollbar,#tabs::-webkit-scrollbar,#slist::-webkit-scrollbar,.opts::-webkit-scrollbar{display:none}#tabs,#slist,.opts{scrollbar-width:none}
+/* full list: filters stay under the top bar */
+#lib #flt{position:sticky;z-index:20;top:calc(58px + env(safe-area-inset-top));margin-block:22px 18px;padding-block:10px;background:color-mix(in srgb,var(--b1) 90%,transparent);transition:top .35s var(--ease)}.reading #lib #flt{top:env(safe-area-inset-top)}
+#lib #grid{gap:26px}.acts2 .btn{flex:1 1 100%}.ask .btn{width:100%}
+/* form: the buttons stay within thumb reach */
+#form .ctl{position:sticky;bottom:calc(var(--tab) + 10px);z-index:5}#form .ctl .btn{box-shadow:0 12px 30px var(--shade)}#form .ctl .ghost{background:var(--b2)}.typing #form .ctl{position:static}
+}

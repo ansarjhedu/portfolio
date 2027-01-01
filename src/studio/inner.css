@@ -14,4 +14,5 @@ svg.icon{fill:none}.contact-success-mark svg{fill:none}
 /* nothing smaller than 15px */
 .button,.text-link,.text-muted,.section p,.section li,.disclosure-body,.disclosure summary,.field label,.radio-group,.input,.contact-form p{font-size:16px}.page-callout p,.prose p,.experience-role p,.checklist li{font-size:17px;line-height:1.65}.tag,.contribution-skills li,.service-badge,.field-hint,.image-caption,figcaption,figcaption span,.experience-dates,.project-category{font-size:15px}.text-link,.service-resume-link{min-height:44px;display:inline-flex;align-items:center;gap:8px}
 @media(max-width:600px){.container{width:calc(100% - 40px)}}
+@media(max-width:860px){.page-hero{padding-top:calc(92px + env(safe-area-inset-top))!important}}
 @media print{html:root[data-sky]{--background:#fff;--surface:#fff;--foreground:#111;--muted:#444;--border:#ddd;--ink:#111;--soft:#444;--accent:#111;color-scheme:light}.page-hero{padding-top:0!important}}

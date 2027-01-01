@@ -4,7 +4,7 @@ export const root=document.documentElement,calm=matchMedia('(prefers-reduced-mot
 
 /* ---------- sky: dusk, night, dawn, spreading out from the button ---------- */
 const skies=['dusk','night','dawn'],names={dusk:'Dusk',night:'Night',dawn:'Dawn'};
-const paint=s=>{root.dataset.sky=s;const n=skies[(skies.indexOf(s)+1)%3];$('#skyb use').setAttribute('href','#'+s);$('#skyb span').textContent=names[s];$('#skyb').setAttribute('aria-label',`Theme: ${names[s]}. Switch to ${names[n]}`);try{localStorage.sky=s}catch{}};
+const paint=s=>{root.dataset.sky=s;const n=skies[(skies.indexOf(s)+1)%3];$('#skyb use').setAttribute('href','#'+s);$('#skyb span').textContent=names[s];$('#skyb').setAttribute('aria-label',`Theme: ${names[s]}. Switch to ${names[n]}`);$('meta[name=theme-color]').content=getComputedStyle(root).getPropertyValue('--b1').trim();try{localStorage.sky=s}catch{}};
 let first='dusk';try{if(skies.includes(localStorage.sky))first=localStorage.sky}catch{}paint(first);
 $('#skyb').addEventListener('click',()=>{const s=skies[(skies.indexOf(root.dataset.sky)+1)%3];
   if(!document.startViewTransition||calm.matches)return paint(s);
@@ -36,12 +36,15 @@ const motion=()=>{root.classList.toggle('live',!calm.matches);if(!calm.matches){
 calm.addEventListener('change',motion);motion();document.fonts?.ready.then(()=>!calm.matches&&split());
 let width=innerWidth;addEventListener('resize',()=>{if(innerWidth!==width){width=innerWidth;if(!calm.matches)split()}});
 
-/* ---------- menu ---------- */
-const menub=$('#menub'),menu=$('#menu');
-if(menub){const set=(o,back)=>{menub.setAttribute('aria-expanded',o);menu.dataset.open=o;menu.inert=!o;if(back)menub.focus()};set(false);
-  menub.addEventListener('click',()=>set(menub.getAttribute('aria-expanded')!=='true'));
-  addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.dataset.open==='true')set(false,true)});
-  document.addEventListener('click',e=>{if(!menub.contains(e.target)&&(!menu.contains(e.target)||e.target.closest('a')))set(false)})}
+/* ---------- phones: the top bar slips away while reading, and the tab bar makes room for the keyboard ---------- */
+const phone=matchMedia('(max-width:860px)');let last=scrollY;
+addEventListener('scroll',()=>{if(!phone.matches)return;const y=Math.max(0,scrollY);if(Math.abs(y-last)<8)return;root.classList.toggle('reading',y>last&&y>140);last=y},{passive:true});
+const typing=e=>e.matches?.('textarea,input:not([type=radio]):not([type=checkbox])');
+addEventListener('focusin',e=>root.classList.toggle('typing',!!typing(e.target)));addEventListener('focusout',()=>root.classList.remove('typing'));
+$$('#tabbar a').forEach(a=>a.addEventListener('click',e=>{if(!a.hash&&a.pathname===location.pathname&&!calm.matches){e.preventDefault();scrollTo({top:0,behavior:'smooth'})}}));
+/* swipeable rows say how far along you are */
+$$('[data-dots]').forEach(row=>{const box=document.createElement('div');box.className='dots';box.setAttribute('aria-hidden','true');box.innerHTML='<i></i>'.repeat(row.children.length);row.after(box);
+  const mark=()=>{const w=row.firstElementChild.offsetWidth||1,i=Math.round(row.scrollLeft/(w+14));[...box.children].forEach((d,j)=>d.classList.toggle('on',j===Math.min(i,row.children.length-1)))};row.addEventListener('scroll',mark,{passive:true});mark()});
 
 /* ---------- case study library filters ---------- */
 $$('#flt button').forEach((b,i,all)=>b.addEventListener('click',()=>{all.forEach(x=>x.setAttribute('aria-pressed',x===b));$('#grid').classList.toggle('f',i>0);$$('#grid a').forEach(a=>a.classList.toggle('hide',i>0&&a.dataset.k!==b.textContent))}));
