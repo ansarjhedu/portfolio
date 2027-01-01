@@ -29,7 +29,7 @@ export function homePage() {
 </div></section></header>
 
 <div id="home">
-<section id="why"><div class="wrap"><div class="top"><h2 class="lines">Does any of this sound familiar?</h2><p class="rv">Turn a card over to see how one of my projects handles it.</p></div><div id="flips">${flips.map(flipCard).join('')}</div></div></section>
+<section id="why"><div class="wrap"><div class="top"><h2 class="lines">Does any of this sound familiar?</h2><p class="rv">Turn a card over to see how one of my projects handles it.</p></div><div id="flips" data-dots>${flips.map(flipCard).join('')}</div></div></section>
 <section id="stories"><div class="wrap">
 <h2 class="lines">Three projects, up close</h2>
 <p class="rv" style="margin-top:20px;max-width:36em">Pick one, then tap the points on the picture to move in and see what was built.</p>
