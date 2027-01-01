@@ -31,7 +31,7 @@ export function casePage(entry) {
   const contents = [...entry.sections.map(item => item.title), 'Common questions'];
   return `<article id="case"><div class="wrap"><a class="crumb" href="/work/">${use('back')}All case studies</a><h1>${h(entry.h1)}</h1><p class="sum">${h(entry.summary)}</p>
   ${links ? `<div class="acts2">${links}</div>` : ''}${project.apkUrl ? `<small>${h(project.apkDetails)}${project.apkChecksumUrl ? `, <a href="${h(project.apkChecksumUrl)}" download>SHA-256 checksum</a>` : ''}</small>` : ''}
-  <div class="hero2"><img ${photo(entry.slug, '(max-width:1320px) 94vw, 1280px')} width="${entry.size[0]}" height="${entry.size[1]}" alt="${h(entry.alt)}" fetchpriority="high"></div>
+  <div class="hero2"><img ${photo(entry.slug, '(max-width:1320px) 94vw, 1280px')} alt="${h(entry.alt)}" fetchpriority="high"></div>
   <dl class="facts glass"><div><dt>Client</dt><dd>${h(entry.client)}</dd></div><div><dt>Field</dt><dd>${h(entry.field)}</dd></div><div><dt>Built with</dt><dd>${h(entry.stack)}</dd></div><div><dt>My role</dt><dd>${h(entry.role)}</dd></div></dl>
   <div class="body"><nav class="toc" aria-label="In this case study">${contents.map(title => `<a href="#${sectionId(title)}">${h(title)}</a>`).join('')}</nav>
   <div class="txt">${entry.sections.map(section).join('')}<section class="faq" id="common-questions"><h2>Common questions</h2>${entry.faq.map(({ question, answer }) => `<details><summary>${h(question)}</summary><p>${h(answer)}</p></details>`).join('')}</section></div></div>

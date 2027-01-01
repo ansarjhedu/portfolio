@@ -99,7 +99,7 @@ function aboutPage() {
 
 function servicesPage() {
   return `${pageHero('Development shaped around your project.', 'Build a SaaS workflow, improve a storefront, create an editable website, or develop an application for the devices your team uses.')}
-  <section class="container section" aria-label="Development services"><div class="two-grid">${services.map((service) => serviceCard(service)).join('')}</div></section>
+  <section class="container section" aria-labelledby="services-title"><h2 class="sr-only" id="services-title">Services I offer</h2><div class="two-grid">${services.map((service) => serviceCard(service)).join('')}</div></section>
   <section class="container section split-section"><div><h2>Start with a useful brief.</h2></div><div class="prose stack"><p>Share who the product serves, what needs to change, and any existing website or application. Include the timeline, access requirements, and the way your team wants to review progress.</p><p>The first scope can be a defined feature, a website build, a storefront improvement, or a wider product workflow.</p>${buttonLink('/contact/?intent=project', 'Discuss your project', { primary: true })}</div></section>`;
 }
 
