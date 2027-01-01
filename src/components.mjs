@@ -1,5 +1,7 @@
 import { projects, site } from './data/site.mjs';
 import { clientPortalEnabled } from './data/features.mjs';
+import { caseStudy } from './data/case-studies.mjs';
+import { layout as studioLayout } from './studio/layout.mjs';
 
 export function h(value = '') {
   return String(value).replace(/[&<>"']/g, character => ({
@@ -127,7 +129,8 @@ export function categoryIcon(category) {
 }
 
 export function projectImage(project, { eager = false } = {}) {
-  return `<img src="${h(project.image)}" alt="${h(project.imageAlt)}" width="${project.imageWidth}" height="${project.imageHeight}" ${eager ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"'}>`;
+  const { alt, size } = caseStudy(project.slug);
+  return `<img src="/assets/photo/${h(project.slug)}-s.webp" srcset="/assets/photo/${h(project.slug)}-s.webp 768w, /assets/photo/${h(project.slug)}.webp 1536w" sizes="(max-width:800px) 92vw, 560px" alt="${h(alt)}" width="${size[0]}" height="${size[1]}" ${eager ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"'}>`;
 }
 
 export function projectCard(project, { featured = false } = {}) {
@@ -147,6 +150,8 @@ export function serviceCard(service) {
 }
 
 export function layout(page, origin) {
+  // The private portal keeps its own frame; every public page uses the new one.
+  if (!page.portal) return studioLayout(page, origin);
   const title = `${page.title} | ${site.name}`;
   const canonical = origin ? new URL(page.path, origin).href : '';
   const shareProject = page.project || projects.find(project => project.featured);

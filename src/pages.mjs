@@ -1,14 +1,10 @@
 import { site, projects, services, capabilities, experience } from './data/site.mjs';
 import { h, icon, projectCard, projectImage, serviceCard, buttonLink, technologyIcon, socialLinks, serviceIcon, categoryIcon } from './components.mjs';
-import { ownerWorkflows, ownerEngineering, echoQuestions, ownerScreenshots } from './data/echo-owner.mjs';
-import { echoRoles, adminWorkflows, adminScreenshots } from './data/echo-admin.mjs';
-import { echoMobileFeatures, echoMobileScreenshots } from './data/echo-mobile.mjs';
-import { shopifyCategory, shopifyThemesBadge } from './data/shopify-projects.mjs';
-import { wordpressCategory } from './data/wordpress-projects.mjs';
-import { leadstrideRoles, leadstrideWorkflows, leadstrideAuditNote } from './data/leadstride-workspace.mjs';
-import { platformProducts } from './data/platform-products.mjs';
 import { clientPortalEnabled } from './data/features.mjs';
 import { portalPage } from './portal-page.mjs';
+import { caseStudies } from './data/case-studies.mjs';
+import { homePage } from './studio/home.mjs';
+import { workPage, casePage } from './studio/work.mjs';
 
 function tagList(items) {
   return `<ul class="tags" aria-label="Technologies and capabilities">${items.map((item) => `<li class="tag">${technologyIcon(item)}${h(item)}</li>`).join('')}</ul>`;
@@ -82,279 +78,6 @@ function clientPortalIntroduction({ contact = false } = {}) {
       </ul>
       <p class="client-portal-response-note">You can leave a message while I’m away. Replies appear in your portal when I respond.</p>
     </div>
-  </section>`;
-}
-
-function homePage() {
-  const featured = projects.find((project) => project.featured);
-  const featuredUrl = `/work/${h(featured.slug)}/`;
-  return `<section class="container hero-grid section" aria-labelledby="home-title">
-    <div class="hero-copy">
-      <p class="availability hero-availability"><span class="availability-dot" aria-hidden="true"></span><strong>${h(site.availability)}</strong></p>
-      <h1 id="home-title">${h(site.headline)}</h1>
-      <p>${h(site.intro)}</p>
-      <div class="hero-actions">${buttonLink('/#work', 'Explore my work', { primary: true })}${buttonLink(site.cvUrl, 'Download CV (PDF)', { iconName: 'download', download: true })}</div>
-      ${socialLinks()}
-    </div>
-    <figure class="project-stage">
-      <a href="${featuredUrl}" aria-label="Read the ${h(featured.name)} case study">${projectImage(featured, { eager: true })}</a>
-      <figcaption class="image-caption"><span>${h(featured.name)} · ${h(featured.imageCaption)}</span><a class="text-link" href="${featuredUrl}">Read case study ${icon('arrow-up-right')}</a></figcaption>
-    </figure>
-  </section>
-  <section class="container section" id="work" data-home-section aria-labelledby="home-work-title">
-    <div class="section-heading"><div><h2 id="home-work-title">Major projects</h2><p>SaaS platforms, desktop operations, and native Android development.</p></div><a class="text-link" href="/work/">All work ${icon('arrow-up-right')}</a></div>
-    <div class="two-grid project-grid">${projects.filter((project) => project.featured).map((project) => projectCard(project, { featured: true })).join('')}</div>
-  </section>
-  <section class="container section split-section" id="experience" data-home-section aria-labelledby="home-experience-title">
-    <div><h2 id="home-experience-title">Experience &amp; foundation</h2><a class="text-link" href="/about/">More about me ${icon('arrow-up-right')}</a></div>
-    <div class="stack">
-      ${experienceList(experience.slice(0, 2))}
-      ${tagList(['React', 'Next.js', 'Node.js', 'MongoDB', 'WordPress', 'Shopify'])}
-      <div><h3>${h(site.degree)}</h3><p class="text-muted">${h(site.university)}</p><p class="text-muted">${h(site.educationPeriod)}</p></div>
-      ${buttonLink('/resume/', 'View résumé', { iconName: 'file-text' })}
-    </div>
-  </section>
-  <section class="container section" id="services" data-home-section aria-labelledby="home-services-title">
-    <div class="section-heading"><div><h2 id="home-services-title">Work with me</h2><p>Choose the scope that fits your product or website.</p></div><a class="text-link" href="/services/">Explore services ${icon('arrow-up-right')}</a></div>
-    <div class="two-grid">${services.map((service) => serviceCard(service)).join('')}</div>
-  </section>
-  <section class="container section personal-work" aria-labelledby="home-personal-title">
-    <div class="section-heading"><div><h2 id="home-personal-title">Personal selected projects</h2><p>Content sites and publishing tools, with technical SEO and advertising placement where implemented.</p></div></div>
-    <div class="three-grid project-grid">${projects.filter(project => project.category === 'Content, SEO & Monetization').map(project => projectCard(project)).join('')}</div>
-  </section>
-  ${clientPortalEnabled ? clientPortalIntroduction() : ''}
-  <section class="container section split-section" id="contact" data-home-section aria-labelledby="home-contact-title">
-    <div><h2 id="home-contact-title">Let’s build something useful.</h2><p class="text-muted">Open to remote roles and international projects.</p>${socialLinks()}</div>
-    <div class="stack">
-      <a class="contact-path" href="/contact/?intent=role">${icon('briefcase')}<span><strong>Talk about a role</strong><span>Share the team, role, and hiring timeline.</span></span>${icon('arrow-up-right')}</a>
-      <a class="contact-path" href="/contact/?intent=project">${icon('message-square')}<span><strong>Discuss a project</strong><span>Tell me what you want to build or improve.</span></span>${icon('arrow-up-right')}</a>
-    </div>
-  </section>`;
-}
-
-function workPage() {
-  const categories = [...new Set(projects.map((project) => project.category))];
-  const groups = [
-    { id: 'major-projects', title: 'Major projects', description: 'EchoStream, LeadStride, AetherTrace, and AegisGuard.', items: projects.filter(project => project.featured), major: true },
-    { id: 'application-work', title: 'More application work', description: 'Desktop fee operations and browser-based tooling.', items: projects.filter(project => !project.featured && ['Desktop apps', 'Browser extensions'].includes(project.category)) },
-    { id: 'client-websites', title: 'Client websites', description: 'Shopify and WordPress development contributions at Encoders Studio.', items: projects.filter(project => ['Shopify', 'WordPress'].includes(project.category)) },
-    { id: 'personal-projects', title: 'Personal selected projects', description: 'Content publishing, useful tools, and search discovery.', items: projects.filter(project => project.category === 'Content, SEO & Monetization') },
-  ];
-  return `<section class="container page-hero work-hero" aria-labelledby="work-page-title">
-    <div class="work-hero-copy"><p class="page-kicker">Projects &amp; case studies</p><h1 id="work-page-title">Selected work</h1><p>Start with four major application projects, followed by client websites, development tools, and personal publishing projects.</p></div>
-    <figure class="work-summary" aria-labelledby="work-summary-title">
-      <figcaption id="work-summary-title">Work at a glance</figcaption>
-      <p class="work-summary-total"><strong>${projects.length}</strong><span>projects in<br>this portfolio</span></p>
-      <div class="work-summary-chart" aria-hidden="true">${groups.map((group, index) => `<span class="work-summary-color-${index}" style="flex-grow:${group.items.length}"></span>`).join('')}</div>
-      <ul class="work-summary-breakdown">${groups.map((group, index) => `<li><span class="work-summary-swatch work-summary-color-${index}" aria-hidden="true"></span><span>${h(group.title)}</span><strong>${group.items.length}</strong></li>`).join('')}</ul>
-    </figure>
-  </section>
-  <section class="container section work-collection" aria-label="Project collection">
-    <div class="work-filter-toolbar">
-      <div class="filter-slider" data-filter-slider>
-      <button class="filter-slide-control" type="button" data-filter-previous aria-label="Scroll project categories left" aria-controls="work-category-filters" hidden>${icon('chevron-left')}</button>
-      <div class="filter-group" id="work-category-filters" role="group" aria-label="Filter projects by category" data-filter-track>
-        <button class="filter-button" type="button" data-work-filter="all" aria-pressed="true">${icon('layers')}All work</button>
-        ${categories.map((category) => `<button class="filter-button" type="button" data-work-filter="${h(category)}" aria-pressed="false">${categoryIcon(category)}${h(category)}</button>`).join('')}
-      </div>
-      <button class="filter-slide-control" type="button" data-filter-next aria-label="Scroll project categories right" aria-controls="work-category-filters" hidden>${icon('chevron-right')}</button>
-      </div>
-      <p class="sr-only" data-work-count role="status" aria-live="polite" aria-atomic="true">${projects.length} projects shown.</p>
-    </div>
-    <p class="work-category-description" data-work-category-description="Content, SEO &amp; Monetization" hidden>Content sites built around useful guides and tools, with technical SEO that helps readers discover them and display advertising where it’s implemented.</p>
-    <p class="work-category-description" data-work-category-description="${h(shopifyCategory)}" hidden><span class="service-badge">${h(shopifyThemesBadge)}</span> Selected storefront work from Encoders Studio.</p>
-    <p class="work-category-description" data-work-category-description="${h(wordpressCategory)}" hidden>Selected WordPress website work from Encoders Studio, across consulting, product supply, insurance, and local services.</p>
-    ${groups.map(group => `<section class="work-group" id="${group.id}" data-work-group aria-labelledby="${group.id}-title"><div class="section-heading"><div><h2 id="${group.id}-title">${h(group.title)}</h2><p>${h(group.description)}</p></div></div><div class="two-grid">${group.items.map(project => projectCard(project, { featured: group.major })).join('')}</div></section>`).join('')}
-    <p class="text-muted" data-work-empty hidden>No projects match this category.</p>
-  </section>${contactCallout()}`;
-}
-
-function guidedProjectTour(project) {
-  let steps = [], note = '';
-  if (project.slug === 'echo-stream') {
-    steps = ['store-workspaces', 'product-review-moderation', 'storefront-review-widgets', 'review-analytics'].map(id => {
-      const step = ownerWorkflows.find(item => item.id === id);
-      return { title: step.navLabel, body: step.owner, image: ownerScreenshots[step.imageKey] };
-    });
-    const access = adminWorkflows.find(item => item.id === 'platform-access-control');
-    if (access) steps.push({ title: 'Platform access', body: access.benefit, image: adminScreenshots[access.imageKey] });
-    note = 'A guided tour of audited screens. Fictional demonstration records illustrate the interface. This is a screenshot walkthrough; actions inside the pictured application are not interactive.';
-  } else if (project.slug === 'leadstride') {
-    steps = ['lead-import', 'lead-queue', 'lead-pipeline', 'lead-reporting', 'lead-team-access'].map(id => {
-      const step = leadstrideWorkflows.find(item => item.id === id);
-      return { title: step.navLabel, body: step.description, image: step.image };
-    });
-    note = leadstrideAuditNote + ' This guided screenshot tour does not execute imports, invitations, or pipeline changes.';
-  }
-  if (!steps.length) return '';
-  const prefix = 'tour-' + project.slug;
-  return `<section class="container section project-tour" data-project-tour aria-labelledby="${prefix}-title">
-    <div class="section-heading"><div><h2 id="${prefix}-title">Take a closer look</h2><p>Explore the workflow, one screen at a time.</p></div><a class="text-link" href="/contact/?intent=project">Discuss a similar project</a></div>
-    <div class="project-tour-tabs" role="tablist" aria-label="${h(project.name)} walkthrough">${steps.map((step, index) => `<button type="button" role="tab" id="${prefix}-tab-${index}" aria-controls="${prefix}-panel-${index}" aria-selected="${index === 0}" tabindex="${index === 0 ? 0 : -1}" data-tour-step="${index}">${h(step.title)}</button>`).join('')}</div>
-    <div class="project-tour-stage">${steps.map((step, index) => `<article id="${prefix}-panel-${index}" role="tabpanel" aria-labelledby="${prefix}-tab-${index}" tabindex="0" data-tour-panel="${index}" ${index ? 'hidden' : ''}><div class="project-tour-copy"><h3>${h(step.title)}</h3><p>${h(step.body)}</p></div><figure><img src="${h(step.image.src)}" alt="${h(step.image.alt)}" width="${step.image.width}" height="${step.image.height}" loading="lazy"><figcaption>${h(step.image.caption)}</figcaption></figure></article>`).join('')}</div>
-    <div class="project-tour-controls"><button type="button" class="button" data-tour-previous disabled>Previous screen</button><p data-tour-position role="status" aria-live="polite">Screen 1 of ${steps.length}</p><button type="button" class="button" data-tour-next>Next screen</button></div>
-    <p class="project-tour-note">${h(note)}</p>
-  </section>`;
-}
-
-function projectPage(project, index) {
-  const nextProject = projects[(index + 1) % projects.length];
-  const service = services.find((entry) => entry.slug === project.serviceSlug);
-  const externalLinks = [
-    buttonLink('/contact/?intent=project', 'Discuss a similar project', { iconName: '' }),
-    project.liveUrl ? buttonLink(project.liveUrl, 'Open live project', { primary: project.slug !== 'leadstride' }) : '',
-    project.apkUrl ? buttonLink(project.apkUrl, 'Download APK', { primary: !project.liveUrl, iconName: 'download', download: project.apkUrl.startsWith('/') && !project.apkUrl.startsWith('//') }) : '',
-    project.repoUrl ? buttonLink(project.repoUrl, 'View repository', { iconName: 'github' }) : '',
-  ].join('');
-  const evidence = (project.evidence || []).map(({ label, path }) => {
-    const sourceUrl = `${project.repoUrl}/blob/${project.sourceRef}/${path.split('/').map(encodeURIComponent).join('/')}`;
-    return `<li><a class="text-link" href="${h(sourceUrl)}">${h(label)}${icon()}</a></li>`;
-  }).join('');
-  const isEchoStream = project.slug === 'echo-stream';
-  const isLeadStride = project.slug === 'leadstride';
-  const product = platformProducts[project.slug];
-
-  return `<section class="container page-hero case-hero">
-    <a class="text-link" href="/work/">${icon('arrow-left')} Back to work</a>
-    <p class="page-kicker">${h(project.category)} · ${h(project.label)}</p>
-    <h1>${h(project.title)}</h1>
-    <p>${h(project.summary)}</p>
-    ${externalLinks || isEchoStream ? `<div class="hero-actions">${isEchoStream ? buttonLink('#store-owner', 'Explore the owner workspace', { primary: true, iconName: 'arrow-right' }) + buttonLink('#platform-admin', 'Explore platform administration', { iconName: 'layers' }) : ''}${isLeadStride ? buttonLink('#crm-workspace', 'Explore the CRM workspace', { primary: true, iconName: '' }) : ''}${externalLinks}</div>` : ''}
-    ${project.apkUrl && project.apkDetails ? `<p class="download-details">${h(project.apkDetails)}${project.apkChecksumUrl ? ` · <a href="${h(project.apkChecksumUrl)}" download>SHA-256 checksum</a>` : ''}</p>` : ''}
-  </section>
-  ${product ? productIntroSection(project.name, product) : ''}
-  ${guidedProjectTour(project)}
-  <div class="container"><figure class="case-cover">${projectImage(project, { eager: true })}<figcaption class="image-caption">${h(project.imageCaption)}</figcaption></figure></div>
-  ${product ? productValueSection(product) : ''}
-  <section class="container section" aria-label="Project overview">
-    <dl class="case-meta"><div><dt>Engineering scope</dt><dd>${h(project.role)}</dd></div><div><dt>Technology</dt><dd>${tagList(project.stack)}</dd></div></dl>
-  </section>
-  ${isEchoStream ? echoPlatformSections() : ''}
-  ${isLeadStride ? leadstrideWorkspaceSection() : ''}
-  ${product ? productFeaturesSection(product) : ''}
-  ${project.editorWorkflow ? editorWorkflowSection(project.editorWorkflow) : ''}
-  ${project.problem ? `<div class="container content-grid section">
-    <aside class="case-sidebar"><nav aria-label="Case study sections">${product ? '<a href="#product-value">Problems solved</a><a href="#typical-workflow">Typical workflow</a><a href="#feature-scope">Feature scope</a>' : ''}${isEchoStream ? '<a href="#store-owner">Store owner workspace</a><a href="#platform-admin">Platform administration</a><a href="#mobile-web-app">Mobile web app</a><a href="#architecture">MERN architecture</a>' : ''}${isLeadStride ? '<a href="#crm-workspace">CRM workspace walkthrough</a>' : ''}${project.editorWorkflow ? '<a href="#editor-workflow">Publishing workflow</a>' : ''}<a href="#problem">The problem</a><a href="#approach">The approach</a><a href="#decisions">The decisions</a><a href="#outcomes">Implemented capabilities</a>${evidence ? '<a href="#source">Source code</a>' : ''}${project.gallery?.length ? '<a href="#screenshots">Screenshots</a>' : ''}</nav></aside>
-    <div class="stack prose">
-      <section class="case-block" id="problem"><h2>The problem</h2><p>${h(project.problem)}</p></section>
-      <section class="case-block" id="approach"><h2>The approach</h2><ol class="process-list">${project.approach.map((item) => `<li>${h(item)}</li>`).join('')}</ol></section>
-      <section class="case-block" id="decisions"><h2>The decisions</h2><div class="compact-stack">${project.decisions.map((decision) => `<details class="disclosure"><summary>${h(decision.title)}${icon('plus')}</summary><div class="disclosure-body"><p>${h(decision.body)}</p></div></details>`).join('')}</div></section>
-      <section class="case-block" id="outcomes"><h2>Implemented capabilities</h2><ul class="checklist">${project.outcomes.map((outcome) => `<li>${icon('check')}<span>${h(outcome)}</span></li>`).join('')}</ul></section>
-      ${evidence ? `<section class="case-block" id="source"><h2>Source code</h2><ul class="source-links">${evidence}</ul></section>` : ''}
-      ${project.gallery?.length ? `<section class="case-block" id="screenshots"><h2>Screenshots</h2><div class="case-gallery">${project.gallery.map(caseScreenshot).join('')}</div></section>` : ''}
-      ${service ? `<div class="page-callout"><div><h2>Planning something similar?</h2><p>${h(service.summary)}</p></div>${buttonLink('/contact/?intent=project', 'Discuss a similar project', { iconName: '' })}</div>` : ''}
-    </div>
-  </div>` : ''}
-  ${isEchoStream ? `<section class="container section case-block" id="echo-questions"><h2>Questions from store owners</h2><div class="compact-stack">${echoQuestions.map(({ question, answer }) => `<details class="disclosure"><summary>${h(question)}${icon('plus')}</summary><div class="disclosure-body"><p>${h(answer)}</p></div></details>`).join('')}</div></section>` : ''}
-  <section class="container section"><div class="section-heading"><h2>Next project</h2><a class="text-link" href="/work/">All work ${icon('arrow-up-right')}</a></div>${projectCard(nextProject)}</section>`;
-}
-
-function caseScreenshot({ src, alt, width, height, caption }) {
-  return `<figure><a href="${h(src)}" aria-label="Open screenshot: ${h(caption)}"><img src="${h(src)}" alt="${h(alt)}" width="${width}" height="${height}" loading="lazy" decoding="async"></a><figcaption>${h(caption)}</figcaption></figure>`;
-}
-
-function productIntroSection(name, product) {
-  return `<section class="container product-intro" aria-labelledby="product-intro-title">
-    <h2 id="product-intro-title" class="sr-only">${h(name)} at a glance</h2>
-    <div class="product-brief-grid"><div><h3>Who it’s for</h3><p>${h(product.audience)}</p></div><div><h3>Why use it</h3><p>${h(product.value)}</p></div></div>
-    <p class="product-read-reason"><strong>Inside this case study.</strong> ${h(product.reasonToRead)}</p>
-    <nav class="product-quick-links" aria-label="Product overview"><a href="#product-value">Problems solved</a><a href="#typical-workflow">A typical workflow</a><a href="#feature-scope">Explore the feature set</a></nav>
-  </section>`;
-}
-
-function productValueSection(product) {
-  return `<section class="container section product-value" id="product-value" aria-labelledby="product-value-title">
-    <div class="section-heading"><div><h2 id="product-value-title">The problems it helps solve</h2><p>What the team needs to do, and how the platform supports that work.</p></div></div>
-    <dl class="product-problems">${product.problems.map(item => `<div class="product-problem"><dt><h3>${h(item.problem)}</h3></dt><dd><p><strong>What it does.</strong> ${h(item.solution)}</p><p><strong>Why it helps.</strong> ${h(item.benefit)}</p><a class="text-link" href="${h(item.target)}">See the workflow</a></dd></div>`).join('')}</dl>
-    <section class="product-journey-section" id="typical-workflow" aria-labelledby="typical-workflow-title"><h2 id="typical-workflow-title">A typical workflow</h2><ol class="product-journey">${product.journey.map(step => `<li><h3>${h(step.title)}</h3><p>${h(step.body)}</p></li>`).join('')}</ol><p class="product-fit">${h(product.fit)}</p></section>
-  </section>`;
-}
-
-function productFeaturesSection(product) {
-  return `<section class="container section" id="feature-scope" aria-labelledby="feature-scope-title">
-    <div class="section-heading"><div><h2 id="feature-scope-title">Explore the feature set</h2><p>Open a section to see the functional scope and any configuration it depends on.</p></div></div>
-    <div class="product-feature-groups">${product.groups.map(group => `<details class="disclosure product-feature-group"><summary>${h(group.title)}${icon('plus')}</summary><div class="disclosure-body"><ul>${group.items.map(item => `<li>${h(item)}</li>`).join('')}</ul>${group.note ? `<p class="product-availability">${h(group.note)}</p>` : ''}</div></details>`).join('')}</div>
-    <details class="disclosure product-verification"><summary>What has been checked${icon('plus')}</summary><div class="disclosure-body"><p>${h(product.verification)}</p></div></details>
-  </section>`;
-}
-
-function editorWorkflowSection(workflow) {
-  return `<section class="container section" id="editor-workflow" aria-labelledby="editor-workflow-title">
-    <div class="section-heading"><div><h2 id="editor-workflow-title">${h(workflow.title)}</h2><p>${h(workflow.intro)}</p></div></div>
-    <div class="editor-workflow-grid">
-      <div><h3>${h(workflow.beforeTitle)}</h3><ul>${workflow.beforeWorkflow.map(item => `<li>${h(item)}</li>`).join('')}</ul></div>
-      <div><h3>${h(workflow.afterTitle)}</h3><ol class="editor-workflow-steps">${workflow.afterWorkflow.map(step => `<li><h4>${h(step.title)}</h4><p>${h(step.body)}</p></li>`).join('')}</ol></div>
-    </div>
-    <p class="workflow-result"><strong>Publishing outcome.</strong> ${h(workflow.result)}</p>
-    <p class="workflow-evidence">${h(workflow.evidenceNote)}</p>
-  </section>`;
-}
-
-function leadstrideWorkspaceSection() {
-  return `<section class="container section" id="crm-workspace" aria-labelledby="crm-workspace-title">
-    <div class="section-heading"><div><h2 id="crm-workspace-title">A CRM for daily sales work and platform operations</h2><p>Lead management sits alongside account records, migration, reporting, and the controls a team needs to run its workspace.</p></div></div>
-    <div class="three-grid crm-roles">${leadstrideRoles.map(role => `<article><h3>${h(role.title)}</h3><p>${h(role.description)}</p></article>`).join('')}</div>
-    <details class="disclosure crm-capture-note"><summary>About this live walkthrough${icon('plus')}</summary><div class="disclosure-body"><p>${h(leadstrideAuditNote)}</p></div></details>
-    <p class="workflow-evidence crm-screenshot-hint">Select a screenshot to open it at full size.</p>
-    <nav class="owner-links" aria-label="LeadStride workflows">${leadstrideWorkflows.map(workflow => `<a href="#${h(workflow.id)}">${h(workflow.navLabel)}</a>`).join('')}</nav>
-    <div class="owner-workflows">${leadstrideWorkflows.map(workflow => `<article class="owner-workflow crm-workflow" id="${h(workflow.id)}"><div class="owner-workflow-copy"><h3>${h(workflow.title)}</h3><p>${h(workflow.description)}</p><details class="disclosure"><summary>Workflow details${icon('plus')}</summary><div class="disclosure-body"><p>${h(workflow.detail)}</p></div></details></div>${caseScreenshot(workflow.image)}</article>`).join('')}</div>
-  </section>`;
-}
-
-function echoPlatformSections() {
-  return `<section class="container section" id="platform-roles" aria-labelledby="platform-roles-title">
-    <div class="section-heading"><div><h2 id="platform-roles-title">One platform, four roles</h2><p>Store teams manage their customer feedback. Platform operators manage the service those teams depend on.</p></div></div>
-    <div class="owner-architecture">${echoRoles.map(({ title, description }) => `<article><h3>${h(title)}</h3><p>${h(description)}</p></article>`).join('')}</div>
-    <div class="echo-role-tabs" role="tablist" aria-label="Explore EchoStream by role" data-echo-role-tabs hidden>
-      <button type="button" id="owner-role-tab" role="tab" aria-controls="store-owner" aria-selected="true" data-echo-role="store-owner">Store owners &amp; teams</button>
-      <button type="button" id="admin-role-tab" role="tab" aria-controls="platform-admin" aria-selected="false" tabindex="-1" data-echo-role="platform-admin">Platform administration</button>
-    </div>
-  </section>
-  ${echoOwnerSection()}
-  ${echoAdminSection()}
-  ${echoMobileSection()}
-  <section class="container section" id="architecture" aria-labelledby="architecture-title">
-    <div class="section-heading"><div><h2 id="architecture-title">How the multi-tenant MERN platform works</h2><p>Store owners manage their workspaces. Store staff and platform staff receive different permission scopes. Shoppers use the public review form and storefront widget.</p></div></div>
-    <div class="owner-architecture">${ownerEngineering.map(({ title, description }) => `<article><h3>${h(title)}</h3><p>${h(description)}</p></article>`).join('')}</div>
-  </section>`;
-}
-
-function echoOwnerSection() {
-  return `<section class="container section echo-owner" id="store-owner" aria-labelledby="store-owner-title" data-echo-role-panel>
-    <div class="section-heading">
-      <div><h2 id="store-owner-title">Store owner workspace</h2><p>See how a store collects customer feedback, responds to reviews, manages their visibility, and configures their storefront presentation. Screenshots show the original dashboard running locally with sample data.</p></div>
-    </div>
-    <nav class="owner-links" aria-label="Store owner workflows">
-      ${ownerWorkflows.map(({ id, navLabel }) => `<a href="#${h(id)}">${h(navLabel)}</a>`).join('')}
-    </nav>
-    <div class="owner-workflows">
-      ${ownerWorkflows.map(({ id, title, owner, build, screens, imageKey }) => `<article class="owner-workflow" id="${h(id)}">
-        <div class="owner-workflow-copy"><h3>${h(title)}</h3><p>${h(owner)}</p><p class="owner-screens">${h(screens)}</p>
-        <details class="disclosure"><summary>How I built it${icon('plus')}</summary><div class="disclosure-body"><p>${h(build)}</p></div></details></div>
-        ${ownerScreenshots[imageKey] ? caseScreenshot(ownerScreenshots[imageKey]) : ''}
-      </article>`).join('')}
-    </div>
-  </section>`;
-}
-
-function echoAdminSection() {
-  return `<section class="container section echo-owner" id="platform-admin" aria-labelledby="platform-admin-title" data-echo-role-panel>
-    <div class="section-heading"><div><h2 id="platform-admin-title">Platform administration</h2><p>Operate the SaaS across stores, owner accounts, support requests, and staff permissions. These workflows sit alongside the merchant experience and the public review widget.</p></div></div>
-    <details class="disclosure echo-capture-note"><summary>About these screenshots${icon('plus')}</summary><div class="disclosure-body"><p>The live admin screens were inspected alongside the source. Screenshots show the original dashboard running locally with fictional records. Account changes, invitations, support replies, billing-provider behavior, and scheduled cleanup were not exercised during the audit.</p></div></details>
-    <nav class="owner-links" aria-label="Platform administration workflows">${adminWorkflows.map(({ id, navLabel }) => `<a href="#${h(id)}">${h(navLabel)}</a>`).join('')}</nav>
-    <div class="owner-workflows">${adminWorkflows.map(({ id, title, benefit, build, screens, imageKey }) => `<article class="owner-workflow" id="${h(id)}">
-      <div class="owner-workflow-copy"><h3>${h(title)}</h3><p>${h(benefit)}</p><p class="owner-screens">${h(screens)}</p><details class="disclosure"><summary>How I built it${icon('plus')}</summary><div class="disclosure-body"><p>${h(build)}</p></div></details></div>
-      ${caseScreenshot(adminScreenshots[imageKey])}
-    </article>`).join('')}</div>
-  </section>`;
-}
-
-function echoMobileSection() {
-  return `<section class="container section" id="mobile-web-app" aria-labelledby="mobile-web-app-title">
-    <div class="section-heading"><div><p class="page-kicker">Progressive web app</p><h2 id="mobile-web-app-title">EchoStream on mobile</h2><p>The SaaS also has an installable web-app experience. Compatible browsers can add EchoStream to the home screen and launch it in a standalone window.</p></div>${buttonLink('https://www.echo-stream.org/', 'Open EchoStream', { iconName: 'smartphone' })}</div>
-    <div class="echo-mobile-features">${echoMobileFeatures.map(({ title, description }) => `<article><h3>${h(title)}</h3><p>${h(description)}</p></article>`).join('')}</div>
-    ${echoMobileScreenshots.length ? `<div class="echo-mobile-gallery">${echoMobileScreenshots.map(caseScreenshot).join('')}</div>` : ''}
-    <p class="text-muted echo-mobile-note">Mobile screenshots use the current deployed frontend with fictional records and Android browser emulation. Manifest, icons, and service-worker registration were checked on the live site. Home-screen installation and standalone launch on a physical phone have not been independently tested.</p>
   </section>`;
 }
 
@@ -469,13 +192,13 @@ export function getPages() {
     '/work/field-notes/': '/work/',
   };
   return [
-    { path: '/', title: 'Full-stack MERN & SaaS developer', description: 'Full-stack development for SaaS and web apps, with WordPress, Shopify, mobile, and desktop capabilities. Explore work and discuss a remote role or project.', content: homePage() },
-    { path: '/work/', title: 'Selected work', description: 'Explore SaaS, mobile and desktop applications, Shopify and WordPress websites, browser extensions, and search-led content projects.', content: workPage() },
-    ...projects.map((project, index) => ({ path: `/work/${project.slug}/`, title: project.seoTitle || project.title, description: project.description || project.summary, project, content: projectPage(project, index) })),
-    { path: '/about/', title: 'About', description: 'Meet Muhammad Ansar, a MERN and CMS developer pursuing a bachelor’s degree in Information Technology, expected in 2027, and open to remote roles and projects.', content: aboutPage() },
-    { path: '/services/', title: 'Development services', description: 'Explore MERN and SaaS development, Shopify storefronts, WordPress websites, and mobile and desktop application development.', content: servicesPage() },
-    ...services.map((service) => ({ path: `/services/${service.slug}/`, title: service.title, description: service.summary, content: servicePage(service) })),
-    { path: '/contact/', title: 'Contact', description: 'Contact Muhammad Ansar about a remote developer role, freelance project, or development contract. Send an inquiry or get in touch through Gmail.', content: contactPage() },
+    { path: '/', studio: true, title: 'Home', seoTitle: 'Web Developer in Lahore, Shopify and WordPress | Ansar', description: 'Muhammad Ansar is a web developer in Lahore who builds Shopify stores, WordPress websites and custom web apps for clients worldwide. Read 18 case studies.', content: homePage() },
+    { path: '/work/', studio: true, title: 'Case studies', seoTitle: 'Case Studies: Shopify, WordPress and Web Apps | Ansar', description: 'Eighteen projects explained: what was in the way, what was built and why. Filter by Shopify, WordPress, web app, desktop, mobile or content site.', content: workPage() },
+    ...caseStudies.map(entry => ({ path: `/work/${entry.slug}/`, studio: true, title: entry.client, seoTitle: entry.seoTitle, description: entry.description, caseStudy: entry, share: `/assets/share/${entry.slug}.jpg`, content: casePage(entry) })),
+    { path: '/about/', title: 'About', seoTitle: 'About Muhammad Ansar, Web Developer in Lahore', description: 'Meet Muhammad Ansar, a developer at Encoders Studio in Lahore who works with Shopify, WordPress, React and Next.js. Experience, skills and résumé.', content: aboutPage() },
+    { path: '/services/', title: 'Services', seoTitle: 'Web Development Services: Shopify, WordPress, Apps | Ansar', description: 'Shopify stores, WordPress websites, web apps, and mobile and desktop software, built by one developer you can talk to directly.', content: servicesPage() },
+    ...services.map((service) => ({ path: `/services/${service.slug}/`, title: service.title, seoTitle: service.seoTitle, description: service.seoDescription || service.summary, service, content: servicePage(service) })),
+    { path: '/contact/', title: 'Contact', seoTitle: 'Start a Project With Muhammad Ansar, Web Developer', description: 'Tell me what you sell and what is getting in the way, or share a remote role. Send a message here, or reach me by email or Gmail.', content: contactPage() },
     { path: '/privacy/', title: 'Privacy and data retention', description: 'Read how Muhammad Ansar’s portfolio handles contact inquiries and information shared through previous conversations.', content: privacyPage() },
     ...(clientPortalEnabled ? [
       { path: '/portal/', title: 'Private client conversation', description: 'Discuss your project privately with Muhammad Ansar. Verify your email to help prevent spam and keep your conversation, files, and links together.', portal: true, noindex: true, content: portalPage() },

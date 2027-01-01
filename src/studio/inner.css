@@ -1,0 +1,17 @@
+/* About, Services, Contact, Résumé, Privacy: the original layout, in the new colours and type. */
+html:root[data-sky]{--background:transparent;--surface:color-mix(in srgb,var(--b3) 40%,var(--b2));--foreground:var(--ink);--muted:var(--soft);--border:var(--line);--accent:var(--acc);--accent-tint:var(--well);--button:var(--btn);--button-text:var(--on);--shadow:var(--shade);--green:var(--acc);--radius:24px}
+html:root[data-sky=dawn]{--surface:rgba(255,255,255,.82)}
+html:root[data-sky=dusk],html:root[data-sky=night]{color-scheme:dark}html:root[data-sky=dawn]{color-scheme:light}
+body{background:none;font-family:Geologica,"Segoe UI",system-ui,sans-serif;font-weight:300;font-size:17px}
+h1,.page-hero h1{font-weight:300;letter-spacing:-.035em;font-size:clamp(40px,5.8vw,84px);line-height:1.05}h2{font-weight:300;letter-spacing:-.03em;font-size:clamp(28px,3.4vw,46px);line-height:1.12}h3{font-weight:400;letter-spacing:-.015em}
+.page-hero{padding-top:clamp(130px,17vh,180px)!important}.page-hero>p,.page-hero p{font-size:clamp(18px,1.5vw,21px)}
+.button{min-height:52px;padding-inline:24px;border-radius:26px;font-weight:500}.button-primary{box-shadow:none}
+.project-card,.service-card,.contribution-card,.contact-panel,.page-callout{border-radius:26px}.project-visual{border-radius:22px;overflow:hidden}.project-visual img{aspect-ratio:3/2;object-fit:cover;width:100%}
+.tech-logo{--logo-color:currentColor!important}
+.input{background:var(--well);border-radius:16px}.social-link{border-radius:50%}
+.section+.section{border-top-color:color-mix(in srgb,var(--line) 60%,transparent)}
+svg.icon{fill:none}.contact-success-mark svg{fill:none}
+/* nothing smaller than 15px */
+.button,.text-link,.text-muted,.section p,.section li,.disclosure-body,.disclosure summary,.field label,.radio-group,.input,.contact-form p{font-size:16px}.page-callout p,.prose p,.experience-role p,.checklist li{font-size:17px;line-height:1.65}.tag,.contribution-skills li,.service-badge,.field-hint,.image-caption,figcaption,figcaption span,.experience-dates,.project-category{font-size:15px}.text-link,.service-resume-link{min-height:44px;display:inline-flex;align-items:center;gap:8px}
+@media(max-width:600px){.container{width:calc(100% - 40px)}}
+@media print{html:root[data-sky]{--background:#fff;--surface:#fff;--foreground:#111;--muted:#444;--border:#ddd;--ink:#111;--soft:#444;--accent:#111;color-scheme:light}.page-hero{padding-top:0!important}}
