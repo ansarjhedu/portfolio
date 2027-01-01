@@ -21,14 +21,14 @@ Edit `src/data/site.mjs` for identity, availability, contact details, social lin
 
 - Set `site.name`, `initials`, and the profile copy.
 - Set `site.email` for the direct email and Gmail contact links. Configure the private MongoDB environment separately to enable inquiry storage.
-- Add a full `site.siteUrl` for the final domain.
+- Set the `SITE_URL` environment variable in the hosting settings, for example `https://yourname.com`. It turns on search indexing, the sitemap, canonical addresses, link previews, and structured data.
 - Add the real GitHub and LinkedIn profile URLs.
 - Set `site.cvUrl` for the complete CV and each service's `resumeUrl` and `resumeLabel` for its role-specific résumé. Keep `site.resumeUrl` empty to retain the résumé overview in navigation.
 - Add verified individual contributions and outcomes to each case study as they become available.
 - Add shareable live product and repository links to a project's `liveUrl` and `repoUrl` fields where available.
 - Set a project's optional `apkUrl` to a verified APK download URL to show a Download APK button on its project page.
 - For a hosted APK, keep the file in `public/downloads/`. Use `apkDetails` for its version, Android requirement, size, and build type, and `apkChecksumUrl` for a matching SHA-256 checksum file.
-- Set `site.isPlaceholder` to `false` when the portfolio is ready for search indexing.
+- Without `SITE_URL`, every page stays `noindex`, which is right for previews.
 
 Add screenshots to `public/assets/work/` and update each project's `image`, `imageAlt`, `imageWidth`, `imageHeight`, and caption. Keep UI screenshots readable and label whether they show a live deployment or a local interface. The technology marks under `public/assets/tech/` are from [Simple Icons](https://github.com/simple-icons/simple-icons).
 
@@ -51,6 +51,13 @@ Keep education and employment facts synchronized with `src/data/site.mjs`. The c
 | `src/data/shopify-projects.mjs` | Shopify storefronts and theme development work |
 | `src/data/wordpress-projects.mjs` | WordPress website project entries |
 | `src/pages.mjs` | Page markup and route content |
+| `src/data/case-studies.mjs` | The 18 case studies: text, search titles, descriptions, and questions |
+| `src/data/home-content.mjs` | Flip cards, case study panels, and the projects shown on the home page |
+| `src/studio/layout.mjs` | Page frame: navigation, search tags, structured data, footer |
+| `src/studio/home.mjs`, `work.mjs` | Home page, case study library, and case study templates |
+| `src/studio/shell.css`, `studio.css`, `inner.css` | Shared frame, new pages, and the original pages in the new colours |
+| `src/studio/site.js`, `home.js` | Shared interactions, and the 3D scenes, services, and form on the home page |
+| `public/assets/photo/`, `public/assets/share/` | Pictures (each with a phone-sized `-s` copy) and link-preview images |
 | `src/styles.css` | Responsive layout, typography, and motion |
 | `src/client.js` | Navigation and browser interactions |
 | `public/assets/` | Screenshots, icons, and other public assets |

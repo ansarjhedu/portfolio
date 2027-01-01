@@ -7,7 +7,9 @@ export const site = {
   headline: 'Full-stack developer for SaaS and web apps.',
   intro: 'I build SaaS products, content platforms, and web tools from the interface through the API and data layer.',
   email: 'ansarjhedu@gmail.com',
-  siteUrl: '',
+  // Set SITE_URL in the hosting settings, for example https://yourname.com. It switches on search indexing,
+  // the sitemap, canonical addresses and link previews. Without it the site stays hidden from Google.
+  siteUrl: process.env.SITE_URL || '',
   location: 'Pakistan',
   timezone: '',
   resumeUrl: '',
@@ -24,7 +26,7 @@ export const site = {
   degree: 'Bachelor’s degree in Information Technology (in progress)',
   university: 'University of Education, Lahore',
   educationPeriod: '2023–2027 · Expected completion April/May 2027',
-  isPlaceholder: true,
+  isPlaceholder: !process.env.SITE_URL,
 };
 
 export { projects } from './projects.mjs';
@@ -73,6 +75,8 @@ export const experience = [
 export const services = [
   {
     slug: 'saas-development',
+    seoTitle: 'Web App Developer for SaaS and Internal Tools | Ansar',
+    seoDescription: 'React, Next.js and Node.js development for SaaS products, CRMs and internal tools. Read how working applications were planned and built.',
     resumeUrl: '/downloads/muhammad-ansar-full-stack-developer-resume.pdf',
     resumeLabel: 'Full Stack Developer',
     title: 'MERN & SaaS development',
@@ -94,6 +98,8 @@ export const services = [
   },
   {
     slug: 'shopify-development',
+    seoTitle: 'Shopify Theme Customization Service | Muhammad Ansar',
+    seoDescription: 'Custom Shopify sections, product options and metafields, built into the theme you already have. See four stores and tell me what yours needs.',
     resumeUrl: '/downloads/muhammad-ansar-shopify-developer-resume.pdf',
     resumeLabel: 'Shopify Developer',
     title: 'Shopify development',
@@ -116,6 +122,8 @@ export const services = [
   },
   {
     slug: 'wordpress-development',
+    seoTitle: 'WordPress Developer in Lahore for Business Websites',
+    seoDescription: 'WordPress websites your team can edit, built by a developer in Lahore. See five business sites, from insurance to home services, and plan yours.',
     resumeUrl: '/downloads/muhammad-ansar-cms-developer-resume.pdf',
     resumeLabel: 'CMS Developer',
     title: 'WordPress development',
@@ -137,6 +145,8 @@ export const services = [
   },
   {
     slug: 'application-development',
+    seoTitle: 'Android and Desktop App Developer in Lahore | Ansar',
+    seoDescription: 'Android apps and desktop software that fit the job, including tools that keep working offline. See an attendance system, a fee desk and more.',
     resumeUrl: '/downloads/muhammad-ansar-application-developer-resume.pdf',
     resumeLabel: 'Application Developer',
     title: 'Mobile & desktop applications',
